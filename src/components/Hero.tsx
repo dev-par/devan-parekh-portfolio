@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const Hero = () => {
   return (
-    <section className="min-h-[85vh] flex flex-col justify-center section-padding py-24">
+    <section className="min-h-screen flex flex-col justify-center section-padding">
       <div className="container-narrow">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
