@@ -2,14 +2,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, RefObject } from "react";
 
 interface HeaderProps {
-  heroRef: RefObject<HTMLDivElement>;
+  heroRef: RefObject<HTMLDivElement | null>;
 }
 
 const Header = ({ heroRef }: HeaderProps) => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    if (!heroRef.current) return;
+    const heroElement = heroRef?.current;
+    if (!heroElement) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -22,7 +23,7 @@ const Header = ({ heroRef }: HeaderProps) => {
       }
     );
 
-    observer.observe(heroRef.current);
+    observer.observe(heroElement);
 
     return () => {
       observer.disconnect();
