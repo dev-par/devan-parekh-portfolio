@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import IntroAnimation from "@/components/IntroAnimation";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -7,10 +7,15 @@ import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
+const INTRO_SEEN_KEY = "portfolio_intro_seen";
+
 const Index = () => {
-  const [introComplete, setIntroComplete] = useState(false);
+  const [introComplete, setIntroComplete] = useState(() => {
+    return localStorage.getItem(INTRO_SEEN_KEY) === "true";
+  });
 
   const handleIntroComplete = () => {
+    localStorage.setItem(INTRO_SEEN_KEY, "true");
     setIntroComplete(true);
   };
 
