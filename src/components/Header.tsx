@@ -1,37 +1,71 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, RefObject } from "react";
 
-const Header = () => {
+interface HeaderProps {
+  heroRef: RefObject<HTMLDivElement>;
+}
+
+const Header = ({ heroRef }: HeaderProps) => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    if (!heroRef.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Show navbar when hero is NOT in view
+        setIsVisible(!entry.isIntersecting);
+      },
+      {
+        threshold: 0,
+        rootMargin: "-80px 0px 0px 0px",
+      }
+    );
+
+    observer.observe(heroRef.current);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [heroRef]);
+
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.6 }}
-      className="fixed top-0 left-0 right-0 z-40 section-padding py-6"
-    >
-      <nav className="container-wide flex items-center justify-between">
-        <a
-          href="/"
-          className="text-body font-semibold text-foreground hover:text-primary transition-colors duration-300"
+    <AnimatePresence>
+      {isVisible && (
+        <motion.header
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed top-0 left-0 right-0 z-40 section-padding py-6 bg-background/80 backdrop-blur-md border-b border-border/50"
         >
-          DP
-        </a>
-        <div className="flex items-center gap-8">
-          {[
-            { label: "Work", href: "#projects" },
-            { label: "About", href: "#about" },
-            { label: "Contact", href: "#contact" },
-          ].map((link) => (
+          <nav className="container-wide flex items-center justify-between">
             <a
-              key={link.label}
-              href={link.href}
-              className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
+              href="/"
+              className="text-body font-semibold text-foreground hover:text-primary transition-colors duration-300"
             >
-              {link.label}
+              DP
             </a>
-          ))}
-        </div>
-      </nav>
-    </motion.header>
+            <div className="flex items-center gap-8">
+              {[
+                { label: "About", href: "#about" },
+                { label: "Experience", href: "#experience" },
+                { label: "Work", href: "#projects" },
+                { label: "Contact", href: "#contact" },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+        </motion.header>
+      )}
+    </AnimatePresence>
   );
 };
 
