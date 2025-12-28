@@ -1,21 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState, useRef } from "react";
 import IntroAnimation from "@/components/IntroAnimation";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Projects from "@/components/Projects";
 import About from "@/components/About";
+import Experience from "@/components/Experience";
+import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
-const INTRO_SEEN_KEY = "portfolio_intro_seen";
-
 const Index = () => {
-  const [introComplete, setIntroComplete] = useState(() => {
-    return localStorage.getItem(INTRO_SEEN_KEY) === "true";
-  });
+  const [introComplete, setIntroComplete] = useState(false);
+  const heroRef = useRef<HTMLDivElement>(null);
 
   const handleIntroComplete = () => {
-    localStorage.setItem(INTRO_SEEN_KEY, "true");
     setIntroComplete(true);
   };
 
@@ -28,11 +25,14 @@ const Index = () => {
           introComplete ? "opacity-100" : "opacity-0"
         }`}
       >
-        <Header />
+        <Header heroRef={heroRef} />
         <main>
-          <Hero />
-          <Projects />
+          <div ref={heroRef}>
+            <Hero />
+          </div>
           <About />
+          <Experience />
+          <Projects />
           <Contact />
         </main>
         <Footer />
