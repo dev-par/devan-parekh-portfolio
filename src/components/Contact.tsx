@@ -1,0 +1,70 @@
+import { motion } from "framer-motion";
+
+const Contact = () => {
+  return (
+    <section id="contact" className="section-padding py-32">
+      <div className="container-narrow">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="text-center"
+        >
+          <span className="text-caption uppercase tracking-widest text-muted-foreground mb-4 block">
+            Let's Connect
+          </span>
+          <h2 className="text-display-sm md:text-display text-foreground mb-6">
+            Get in Touch
+          </h2>
+          <p className="text-body-lg text-text-secondary max-w-md mx-auto mb-12">
+            Open to interesting projects and conversations. 
+            Currently available for select opportunities.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-6"
+        >
+          <a
+            href="mailto:hello@devanparekh.com"
+            className="group px-8 py-4 bg-foreground text-background rounded-xl font-medium text-body hover:bg-primary transition-colors duration-300 flex items-center gap-3"
+          >
+            <span>hello@devanparekh.com</span>
+            <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
+          </a>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex items-center justify-center gap-8 mt-16"
+        >
+          {[
+            { name: "LinkedIn", href: "#" },
+            { name: "GitHub", href: "#" },
+            { name: "Twitter", href: "#" },
+          ].map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
+            >
+              {link.name}
+            </a>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;

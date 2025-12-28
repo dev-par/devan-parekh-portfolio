@@ -1,13 +1,52 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState, useEffect } from "react";
+import IntroAnimation from "@/components/IntroAnimation";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import Projects from "@/components/Projects";
+import About from "@/components/About";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+
+const INTRO_STORAGE_KEY = "dp-portfolio-intro-seen";
 
 const Index = () => {
+  const [showIntro, setShowIntro] = useState(false);
+  const [introComplete, setIntroComplete] = useState(false);
+
+  useEffect(() => {
+    const hasSeenIntro = localStorage.getItem(INTRO_STORAGE_KEY);
+    if (!hasSeenIntro) {
+      setShowIntro(true);
+    } else {
+      setIntroComplete(true);
+    }
+  }, []);
+
+  const handleIntroComplete = () => {
+    localStorage.setItem(INTRO_STORAGE_KEY, "true");
+    setIntroComplete(true);
+    setShowIntro(false);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <>
+      {showIntro && <IntroAnimation onComplete={handleIntroComplete} />}
+      
+      <div
+        className={`min-h-screen transition-opacity duration-500 ${
+          introComplete ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <Header />
+        <main>
+          <Hero />
+          <Projects />
+          <About />
+          <Contact />
+        </main>
+        <Footer />
       </div>
-    </div>
+    </>
   );
 };
 
