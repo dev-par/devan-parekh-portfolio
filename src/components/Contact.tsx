@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const Contact = () => {
   return (
-    <section id="contact" className="section-padding py-32">
+    <section id="contact" className="section-padding py-10 scroll-mt-[80px]">
       <div className="container-narrow">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

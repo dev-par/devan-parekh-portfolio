@@ -15,7 +15,14 @@ const Header = ({ heroRef }: HeaderProps) => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         // Show navbar when hero is NOT in view
-        setIsVisible(!entry.isIntersecting);
+        const heroNotInView = !entry.isIntersecting;
+        
+        // Also check if we're at or past the About section
+        const aboutSection = document.getElementById("about");
+        const pastAbout = aboutSection && aboutSection.getBoundingClientRect().top <= 200;
+        
+        // Show navbar if hero is not in view OR we're past the About section
+        setIsVisible(heroNotInView || pastAbout);
       },
       {
         threshold: 0,
@@ -25,10 +32,38 @@ const Header = ({ heroRef }: HeaderProps) => {
 
     observer.observe(heroElement);
 
+    // Also listen to scroll to update when scrolling to About
+    const handleScroll = () => {
+      const heroRect = heroElement.getBoundingClientRect();
+      const heroNotInView = heroRect.bottom <= 0;
+      const aboutSection = document.getElementById("about");
+      const pastAbout = aboutSection && aboutSection.getBoundingClientRect().top <= 200;
+      setIsVisible(heroNotInView || pastAbout);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
     };
   }, [heroRef]);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.replace("#", "");
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      const headerHeight = 80; // Approximate header height in pixels
+      const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+      const offsetPosition = targetPosition - headerHeight;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -57,6 +92,7 @@ const Header = ({ heroRef }: HeaderProps) => {
                 <a
                   key={link.label}
                   href={link.href}
+                  onClick={link.label === "About" ? undefined : (e) => handleNavClick(e, link.href)}
                   className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
                 >
                   {link.label}

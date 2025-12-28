@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const About = () => {
   return (
-    <section id="about" className="section-padding py-32 bg-surface-subtle">
+    <section id="about" className="section-padding py-32 bg-surface-subtle scroll-mt-[120px]">
       <div className="container-narrow">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

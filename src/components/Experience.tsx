@@ -23,7 +23,7 @@ const experiences = [
 
 const Experience = () => {
   return (
-    <section id="experience" className="section-padding py-32">
+    <section id="experience" className="section-padding pt-20 pb-10 scroll-mt-[80px]">
       <div className="container-narrow">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
