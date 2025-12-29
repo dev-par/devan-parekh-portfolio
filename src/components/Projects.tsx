@@ -2,23 +2,20 @@ import { motion } from "framer-motion";
 
 const projects = [
   {
-    title: "Meridian",
-    description: "A design system that scales. Built for teams who ship fast without sacrificing craft.",
-    tags: ["Design Systems", "React", "TypeScript"],
+    title: "EditAI",
+    description: "Photo editing made a breeze. Make all your photos Insta ready in seconds.",
+    tags: ["Next.js", "React", "Convex", "Tailwind"],
     year: "2024",
+    link: "https://editwithai.vercel.app/"
   },
   {
-    title: "Flowstate",
-    description: "Productivity tool for developers. Focused sessions, meaningful breaks, better work.",
-    tags: ["Full Stack", "Next.js", "AI"],
+    title: "ACM Connect",
+    description: "Opportunities delivered straight to your server. Discord bot that pulls internship postings and posts them to your server daily.",
+    tags: ["Python", "Discord.py", "AWS S3"],
     year: "2024",
+    link: "https://acm-connect.vercel.app/"
   },
-  {
-    title: "Construct",
-    description: "Visual database builder for modern teams. Schema design meets intuitive UX.",
-    tags: ["Product Design", "Engineering"],
-    year: "2023",
-  },
+
 ];
 
 const Projects = () => {
@@ -49,7 +46,7 @@ const Projects = () => {
               className="group"
             >
               <a
-                href="#"
+                href={project.link}
                 className="block p-8 md:p-10 rounded-2xl bg-surface-subtle hover:bg-secondary/60 transition-all duration-500 border border-transparent hover:border-border"
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">

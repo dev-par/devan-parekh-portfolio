@@ -2,6 +2,20 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
+    role: "Incoming Software Engineering Intern",
+    company: "Gusto",
+    period: "June 2026 - August 2026",
+    description: "Excited to start building",
+    logo: "/logos/gusto_logo.jpeg",
+  },
+  {
+    role: "Software Engineering Intern",
+    company: "Fifth Third Bank",
+    period: "Jan 2026 - Present",
+    description: "Enterprise Finance Applications",
+    logo: "/logos/fifth_third_logo.jpeg",
+  },
+  {
     role: "Software Engineering Intern",
     company: "EDU Africa",
     period: "May 2025 - Jul 2025",
@@ -57,27 +71,27 @@ const Experience = () => {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="group"
             >
-              <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-8 pb-8 border-b border-border last:border-0">
-                {/* Logo and Period */}
-                <div className="flex flex-col items-start md:items-center gap-3 md:w-32 shrink-0">
-                  {exp.logo && (
+              <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-8 pb-8 border-b border-border last:border-0">
+                {/* Logo */}
+                {exp.logo && (
+                  <div className="flex-shrink-0">
                     <img
                       src={exp.logo}
                       alt={`${exp.company} logo`}
                       className="w-12 h-12 md:w-14 md:h-14 object-contain"
                     />
-                  )}
-                  <span className="text-caption text-muted-foreground">
-                    {exp.period}
-                  </span>
-                </div>
+                  </div>
+                )}
                 
-                {/* Role, Company, Description */}
+                {/* Role, Company, Date, Description */}
                 <div className="flex-1">
                   <h3 className="text-heading text-foreground group-hover:text-primary transition-colors duration-300 mb-1">
                     {exp.role}
                   </h3>
-                  <p className="text-body-sm text-primary mb-3">{exp.company}</p>
+                  <p className="text-body-sm text-primary mb-1">{exp.company}</p>
+                  <p className="text-caption text-muted-foreground whitespace-nowrap mb-3">
+                    {exp.period}
+                  </p>
                   <p className="text-body text-text-secondary">
                     {exp.description}
                   </p>
