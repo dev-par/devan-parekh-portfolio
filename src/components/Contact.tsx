@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Mail } from "lucide-react";
 
 const Contact = () => {
   return (
@@ -17,7 +18,7 @@ const Contact = () => {
           <h2 className="text-display-sm md:text-display text-foreground mb-6">
             Get in Touch
           </h2>
-          <p className="text-body-lg text-text-secondary max-w-md mx-auto mb-12">
+          <p className="text-body-lg text-text-secondary max-w-md mx-auto mb-8">
             Feel free to reach out!
           </p>
         </motion.div>
@@ -31,9 +32,10 @@ const Contact = () => {
         >
           <a
             href="mailto:devan.m.parekh@gmail.com"
-            className="group px-8 py-4 bg-foreground text-background rounded-xl font-medium text-body hover:bg-primary transition-colors duration-300 flex items-center gap-3"
+            className="group px-6 py-3 bg-foreground text-background rounded-xl font-medium text-base hover:bg-primary transition-colors duration-300 flex items-center gap-2"
           >
-            <span>devan.m.parekh@gmail.com</span>
+            <Mail className="w-4 h-4" />
+            <span>Contact me</span>
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>
@@ -45,7 +47,7 @@ const Contact = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex items-center justify-center gap-8 mt-16"
+          className="flex items-center justify-center gap-8 mt-12"
         >
           {[
             { name: "LinkedIn", href: "https://www.linkedin.com/in/devanparekh/" },
