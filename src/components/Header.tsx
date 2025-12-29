@@ -75,24 +75,45 @@ const Header = ({ heroRef }: HeaderProps) => {
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="fixed top-0 left-0 right-0 z-40 section-padding py-6 bg-background/80 backdrop-blur-md border-b border-border/50"
         >
-          <nav className="container-wide flex items-center justify-between">
-            <a
-              href="/"
-              className="text-body font-semibold text-foreground hover:text-primary transition-colors duration-300"
-            >
-              DP
-            </a>
+          <nav className="container-wide grid grid-cols-3 items-center">
+            {/* Left: About and Experience */}
             <div className="flex items-center gap-8">
               {[
                 { label: "About", href: "#about" },
                 { label: "Experience", href: "#experience" },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={link.label === "About" ? undefined : (e) => handleNavClick(e, link.href)}
+                  className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+
+            {/* Center: Name */}
+            <div className="flex justify-center">
+              <a
+                href="/"
+                className="text-2xl md:text-3xl font-serif text-foreground hover:text-primary transition-colors duration-300"
+                style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500 }}
+              >
+                DP
+              </a>
+            </div>
+
+            {/* Right: Work and Contact */}
+            <div className="flex items-center gap-8 justify-end">
+              {[
                 { label: "Work", href: "#projects" },
                 { label: "Contact", href: "#contact" },
               ].map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={link.label === "About" ? undefined : (e) => handleNavClick(e, link.href)}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
                 >
                   {link.label}

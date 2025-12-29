@@ -18,7 +18,7 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
-          Hello, I'm Devan Parekh.
+          Hello - I'm Devan.
         </motion.h1>
 
         <motion.p
