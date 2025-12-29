@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
+import { useWeather } from "@/hooks/use-weather";
 
 const Hero = () => {
+  const { data: weather, isError } = useWeather();
+
   const handleScrollToAbout = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     const aboutSection = document.getElementById("about");
@@ -10,7 +13,19 @@ const Hero = () => {
   };
 
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center section-padding text-center">
+    <section className="min-h-screen flex flex-col items-center justify-center section-padding text-center relative">
+      <div className="absolute bottom-8 left-4 md:left-6 text-left">
+        <div className="text-xs md:text-sm text-muted-foreground/75 font-normal leading-relaxed">
+          <div>v1.0.0</div>
+          <div>Gainesville, FL</div>
+          {!isError && weather && (
+            <div>
+              {weather.temperature}°F · {weather.condition}
+            </div>
+          )}
+        </div>
+      </div>
+
       <div className="container-narrow">
         <motion.h1
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-medium text-foreground mb-6 md:mb-8 tracking-tight"
