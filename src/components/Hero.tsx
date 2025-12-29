@@ -16,7 +16,7 @@ const Hero = () => {
     <section className="min-h-screen flex flex-col items-center justify-center section-padding text-center relative">
       <div className="absolute bottom-8 left-4 md:left-6 text-left">
         <div className="text-xs md:text-sm text-muted-foreground/75 font-normal leading-relaxed">
-          <div>v1.0.0</div>
+          <div>v2.0.0</div>
           <div>Gainesville, FL</div>
           {!isError && weather && (
             <div>
