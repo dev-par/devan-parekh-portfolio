@@ -2,22 +2,31 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
-    role: "Senior Software Engineer",
-    company: "Tech Company",
-    period: "2022 — Present",
-    description: "Leading frontend architecture and building scalable design systems for enterprise products.",
+    role: "Software Engineering Intern",
+    company: "EDU Africa",
+    period: "May 2025 - Jul 2025",
+    description: "Led a team of three to build a serverless project management platform for a youth empowerment nonprofit, replacing their reliance on Google Drive with a more secure system that streamlined data entry, reduced administrative workload, and improved collaboration between users.",
+    logo: "/logos/edu_africa_logo.jpeg",
   },
   {
-    role: "Software Engineer",
-    company: "Startup Inc",
-    period: "2020 — 2022",
-    description: "Full-stack development with focus on user experience and performance optimization.",
+    role: "Software Engineering Intern",
+    company: "Association for Computing Machinery",
+    period: "Mar 2025 - May 2025",
+    description: "Worked with a team of 4 to develop a discord bot that streamlines the distribution of internship postings to 2,100+ students, improving access to career opportunities across multiple university communities.",
+    logo: "/logos/acm_logo.jpeg",
   },
   {
-    role: "Frontend Developer",
-    company: "Agency Co",
-    period: "2018 — 2020",
-    description: "Built responsive web applications and contributed to component libraries.",
+    role: "Product Management Fellow",
+    company: "Product Space @ UF",
+    period: "Feb 2025 - May 2025",
+    description: "Selected for a competitive fellowship in Product Management, where I collaborated with cross-functional peers to develop and refine a product concept, ultimately pitching it to a class of fellows and an external review panel.",
+    logo: "/logos/product_space_uf_logo.jpeg",
+  },
+  {
+    role: "Founder",
+    company: "Parekh Restoration and Revival",
+    period: "May 2021 - Aug 2023",
+    description: "Generated a total gross revenue of $45,000 selling restored shoes.",
   },
 ];
 
@@ -48,12 +57,24 @@ const Experience = () => {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="group"
             >
-              <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-8 pb-8 border-b border-border last:border-0">
-                <span className="text-caption text-muted-foreground md:w-32 shrink-0">
-                  {exp.period}
-                </span>
+              <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-8 pb-8 border-b border-border last:border-0">
+                {/* Logo and Period */}
+                <div className="flex flex-col items-start md:items-center gap-3 md:w-32 shrink-0">
+                  {exp.logo && (
+                    <img
+                      src={exp.logo}
+                      alt={`${exp.company} logo`}
+                      className="w-12 h-12 md:w-14 md:h-14 object-contain"
+                    />
+                  )}
+                  <span className="text-caption text-muted-foreground">
+                    {exp.period}
+                  </span>
+                </div>
+                
+                {/* Role, Company, Description */}
                 <div className="flex-1">
-                  <h3 className="text-heading text-foreground mb-1">
+                  <h3 className="text-heading text-foreground group-hover:text-primary transition-colors duration-300 mb-1">
                     {exp.role}
                   </h3>
                   <p className="text-body-sm text-primary mb-3">{exp.company}</p>
