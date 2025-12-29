@@ -42,7 +42,7 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
         >
-          Product-minded software engineer building full-stack applications with a focus on craft and user experience.
+          Software engineer learning, building, and breaking things.
         </motion.p>
 
         <motion.div

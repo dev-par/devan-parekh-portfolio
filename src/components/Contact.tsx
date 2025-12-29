@@ -54,6 +54,8 @@ const Contact = () => {
             <a
               key={link.name}
               href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
             >
               {link.name}

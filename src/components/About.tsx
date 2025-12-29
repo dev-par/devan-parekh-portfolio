@@ -25,15 +25,14 @@ const About = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             <p className="text-body-lg text-text-secondary leading-relaxed mb-6">
-              I'm a product engineer who believes great software should feel invisible. 
-              Currently focused on building tools that help teams move faster without 
-              compromising on quality.
+              I'm a software engineer who learns best by touching things. I enjoy digging
+              into systems, playing around with them, and understanding why they work the way
+              they do.
             </p>
             <p className="text-body text-text-secondary leading-relaxed mb-8">
-              Previously, I've worked across startups and larger organizations, 
-              always gravitating toward the intersection of engineering and design. 
-              I care deeply about the details—the micro-interactions, the performance, 
-              the craft.
+              Currently, I'm a Junior at the University of Florida studying Computer Science
+              and Economics. Outside of the classroom, you can usually find me at the gym, on the basketball
+              court, by a lake, or scrolling reels. 
             </p>
             <motion.a
               href="/resume.pdf"
@@ -56,14 +55,13 @@ const About = () => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="text-subheading text-foreground mb-6">Expertise</h3>
+            <h3 className="text-subheading text-foreground mb-6">What I'm Learning</h3>
             <ul className="space-y-4">
               {[
-                "Product Development & Strategy",
-                "Frontend Architecture (React, TypeScript)",
-                "Design Systems & Component Libraries",
-                "Performance Optimization",
-                "User Experience Design",
+                "Ways to design things that are useful, easy to understand, and pleasant to use",
+                "How decisions affect performance and scalability",
+                "Better ways to debug through multiple layers",
+                "How to identify and fix performance bottlenecks",
               ].map((skill, index) => (
                 <motion.li
                   key={skill}

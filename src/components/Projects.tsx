@@ -5,7 +5,7 @@ const projects = [
     title: "EditAI",
     description: "Photo editing made a breeze. Make all your photos Insta ready in seconds.",
     tags: ["Next.js", "React", "Convex", "Tailwind"],
-    year: "2024",
+    year: "2025",
     link: "https://editwithai.vercel.app/"
   },
   {
@@ -15,7 +15,6 @@ const projects = [
     year: "2024",
     link: "https://acm-connect.vercel.app/"
   },
-
 ];
 
 const Projects = () => {
@@ -47,6 +46,8 @@ const Projects = () => {
             >
               <a
                 href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="block p-8 md:p-10 rounded-2xl bg-surface-subtle hover:bg-secondary/60 transition-all duration-500 border border-transparent hover:border-border"
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">

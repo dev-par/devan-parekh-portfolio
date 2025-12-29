@@ -5,7 +5,7 @@ const experiences = [
     role: "Incoming Software Engineering Intern",
     company: "Gusto",
     period: "June 2026 - August 2026",
-    description: "Excited to start building",
+    description: "Incoming Summer 2026",
     logo: "/logos/gusto_logo.jpeg",
   },
   {
