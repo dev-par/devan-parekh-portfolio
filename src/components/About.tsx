@@ -29,12 +29,25 @@ const About = () => {
               Currently focused on building tools that help teams move faster without 
               compromising on quality.
             </p>
-            <p className="text-body text-text-secondary leading-relaxed">
+            <p className="text-body text-text-secondary leading-relaxed mb-8">
               Previously, I've worked across startups and larger organizations, 
               always gravitating toward the intersection of engineering and design. 
               I care deeply about the details—the micro-interactions, the performance, 
               the craft.
             </p>
+            <motion.a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.3 }}
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium text-base hover:bg-primary/90 transition-colors duration-300"
+            >
+              View Resume
+              <span className="inline-block">↗</span>
+            </motion.a>
           </motion.div>
 
           <motion.div
