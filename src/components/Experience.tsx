@@ -41,6 +41,7 @@ const experiences = [
     company: "Parekh Restoration and Revival",
     period: "May 2021 - Aug 2023",
     description: "Generated a total gross revenue of $45,000 selling restored shoes.",
+    logo: "logos/pr_and_r_logo.png"
   },
 ];
 

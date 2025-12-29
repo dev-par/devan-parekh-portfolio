@@ -16,7 +16,7 @@ const Hero = () => {
     <section className="min-h-screen flex flex-col items-center justify-center section-padding text-center relative">
       <div className="absolute bottom-8 left-4 md:left-6 text-left">
         <div className="text-xs md:text-sm text-muted-foreground/75 font-normal leading-relaxed">
-          <div>v2.0.0</div>
+          <div>v2.2.1</div>
           <div>Gainesville, FL</div>
           {!isError && weather && (
             <div>
@@ -42,7 +42,7 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
         >
-          Software engineer learning, building, and breaking things.
+          Software engineer and student, learning, building, and breaking things.
         </motion.p>
 
         <motion.div
