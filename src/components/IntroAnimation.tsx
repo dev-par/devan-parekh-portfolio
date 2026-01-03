@@ -1,9 +1,38 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const SYMBOLS = ["◆", "○", "□", "△", "◇", "●", "■", "▲"];
-const LETTERS_LEFT = ["A", "B", "C", "D", "E", "F", "G", "H"];
-const LETTERS_RIGHT = ["M", "N", "O", "P", "Q", "R", "S", "T"];
+// Left reel icons - cycling through various icons, ending with D
+// Starts with airplane
+const LETTERS_LEFT = [
+  "/slot_icons/icons8-airplane-100.png",
+  "/slot_icons/icons8-barbell-100.png",
+  "/slot_icons/icons8-earth-100.png",
+  "/slot_icons/icons8-internet-100.png",
+  "/slot_icons/icons8-source-code-100.png",
+  "/slot_icons/icons8-d-100.png", // Final item
+];
+
+// Center reel icons - cycling through various icons, ending with education
+// Starts with barbell (rotated)
+const SYMBOLS = [
+  "/slot_icons/icons8-barbell-100.png",
+  "/slot_icons/icons8-earth-100.png",
+  "/slot_icons/icons8-internet-100.png",
+  "/slot_icons/icons8-source-code-100.png",
+  "/slot_icons/icons8-airplane-100.png",
+  "/slot_icons/icons8-education-100.png", // Final item
+];
+
+// Right reel icons - cycling through various icons, ending with P
+// Starts with earth (rotated)
+const LETTERS_RIGHT = [
+  "/slot_icons/icons8-earth-100.png",
+  "/slot_icons/icons8-internet-100.png",
+  "/slot_icons/icons8-source-code-100.png",
+  "/slot_icons/icons8-airplane-100.png",
+  "/slot_icons/icons8-barbell-100.png",
+  "/slot_icons/icons8-p-100.png", // Final item
+];
 
 interface SlotReelProps {
   items: string[];
@@ -49,16 +78,22 @@ const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
   const displayItem = isStopped ? finalItem : items[currentIndex];
 
   return (
-    <div className="w-20 h-20 md:w-24 md:h-24 bg-intro-blue rounded-2xl flex items-center justify-center overflow-hidden">
-      <motion.span
-        key={displayItem + (isStopped ? "-final" : "")}
+    <div className="w-20 h-20 md:w-28 md:h-28 flex items-center justify-center overflow-hidden">
+      <motion.div
+        key={`${currentIndex}-${isStopped ? "final" : "spinning"}`}
         initial={{ y: isStopped ? 0 : -20, opacity: isStopped ? 1 : 0.7 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.05, ease: "linear" }}
-        className="text-3xl md:text-4xl font-semibold text-primary-foreground select-none"
+        className="w-full h-full flex items-center justify-center"
       >
-        {displayItem}
-      </motion.span>
+        <img
+          src={displayItem}
+          alt="Slot reel item"
+          className="w-full h-full object-contain p-2"
+          loading="eager"
+          draggable={false}
+        />
+      </motion.div>
     </div>
   );
 };
@@ -121,19 +156,19 @@ const IntroAnimation = ({ onComplete }: IntroAnimationProps) => {
             <div className="flex items-center gap-4 md:gap-6">
               <SlotReel
                 items={LETTERS_LEFT}
-                finalItem="D"
+                finalItem="/slot_icons/icons8-d-100.png"
                 delay={200}
                 onComplete={handleReelComplete}
               />
               <SlotReel
                 items={SYMBOLS}
-                finalItem="●"
+                finalItem="/slot_icons/icons8-education-100.png"
                 delay={400}
                 onComplete={handleReelComplete}
               />
               <SlotReel
                 items={LETTERS_RIGHT}
-                finalItem="P"
+                finalItem="/slot_icons/icons8-p-100.png"
                 delay={600}
                 onComplete={handleReelComplete}
               />
