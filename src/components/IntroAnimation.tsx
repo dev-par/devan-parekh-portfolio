@@ -67,13 +67,22 @@ const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
     const isDesktop = window.innerWidth >= 768; // Tailwind md breakpoint
     const itemHeight = isDesktop ? 112 : 80;
     const startTime = Date.now();
-    const minSpins = 3; // Minimum number of full rotations
+    const minSpins = 1.5; // Reduced rotations to slow scroll speed
     
     // Calculate target scroll position to land on final item
-    // We want to do at least minSpins rotations, then land on finalItemIndex
-    const targetIndex = finalItemIndex;
+    // We start showing items[0] at scrollY=0 (extendedItems[0])
+    // We want to scroll through minSpins rotations, then position finalItem at the top
     const totalItems = items.length;
-    const targetScroll = (minSpins * totalItems + targetIndex) * itemHeight;
+    // After minSpins rotations, we've scrolled (minSpins * totalItems) positions
+    // Then we need to scroll to the first occurrence of finalItemIndex >= rotationsScroll
+    // finalItemIndex appears at: finalItemIndex, finalItemIndex + totalItems, finalItemIndex + 2*totalItems, etc.
+    const rotationsScroll = minSpins * totalItems;
+    // Find the first occurrence of finalItemIndex that's >= rotationsScroll
+    let targetPosition = finalItemIndex;
+    while (targetPosition < rotationsScroll) {
+      targetPosition += totalItems;
+    }
+    const targetScroll = Math.round(targetPosition * itemHeight);
 
     const animate = () => {
       const elapsed = Date.now() - startTime;
@@ -153,7 +162,7 @@ const IntroAnimation = ({ onComplete }: IntroAnimationProps) => {
     if (completedReels === 3) {
       const timer = setTimeout(() => {
         setPhase("blue-slide");
-      }, 600);
+      }, 500);
       return () => clearTimeout(timer);
     }
   }, [completedReels]);
@@ -162,7 +171,7 @@ const IntroAnimation = ({ onComplete }: IntroAnimationProps) => {
     if (phase === "blue-slide") {
       const timer = setTimeout(() => {
         setPhase("reveal");
-      }, 800);
+      }, 600);
       return () => clearTimeout(timer);
     }
   }, [phase]);
