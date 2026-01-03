@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Left reel icons - cycling through various icons, ending with D
@@ -42,9 +42,13 @@ interface SlotReelProps {
 }
 
 const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [scrollY, setScrollY] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
   const [isStopped, setIsStopped] = useState(false);
+  const animationFrameRef = useRef<number | null>(null);
+  
+  // Find the index of finalItem in the array
+  const finalItemIndex = items.indexOf(finalItem);
 
   useEffect(() => {
     const startTimer = setTimeout(() => {
@@ -55,45 +59,80 @@ const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
   }, [delay]);
 
   useEffect(() => {
-    if (!isSpinning || isStopped) return;
+    if (!isSpinning || isStopped || finalItemIndex === -1) return;
 
     const spinDuration = 1200 + delay * 0.5;
-    const tickInterval = 80;
-    let elapsed = 0;
+    // Use window width to determine if we're on desktop (responsive height)
+    // Mobile: h-20 = 80px, Desktop (md): h-28 = 112px
+    const isDesktop = window.innerWidth >= 768; // Tailwind md breakpoint
+    const itemHeight = isDesktop ? 112 : 80;
+    const startTime = Date.now();
+    const minSpins = 3; // Minimum number of full rotations
+    
+    // Calculate target scroll position to land on final item
+    // We want to do at least minSpins rotations, then land on finalItemIndex
+    const targetIndex = finalItemIndex;
+    const totalItems = items.length;
+    const targetScroll = (minSpins * totalItems + targetIndex) * itemHeight;
 
-    const interval = setInterval(() => {
-      elapsed += tickInterval;
-      setCurrentIndex((prev) => (prev + 1) % items.length);
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / spinDuration, 1);
+      
+      // Ease-out function for smooth deceleration (cubic ease-out)
+      const easeOutCubic = 1 - Math.pow(1 - progress, 3);
+      
+      // Calculate current scroll position
+      const currentScroll = easeOutCubic * targetScroll;
+      setScrollY(currentScroll);
 
-      if (elapsed >= spinDuration) {
-        clearInterval(interval);
+      if (progress < 1) {
+        animationFrameRef.current = requestAnimationFrame(animate);
+      } else {
+        // Ensure we land exactly on the final item
+        setScrollY(targetScroll);
         setIsStopped(true);
         onComplete?.();
       }
-    }, tickInterval);
+    };
 
-    return () => clearInterval(interval);
-  }, [isSpinning, isStopped, items.length, delay, onComplete]);
+    animationFrameRef.current = requestAnimationFrame(animate);
 
-  const displayItem = isStopped ? finalItem : items[currentIndex];
+    return () => {
+      if (animationFrameRef.current !== null) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
+  }, [isSpinning, isStopped, items.length, delay, onComplete, finalItemIndex]);
+
+  // Create extended array for seamless looping (duplicate items multiple times)
+  // We need enough copies to support the scroll animation
+  const extendedItems = [...items, ...items, ...items, ...items];
 
   return (
-    <div className="w-20 h-20 md:w-28 md:h-28 flex items-center justify-center overflow-hidden">
-      <motion.div
-        key={`${currentIndex}-${isStopped ? "final" : "spinning"}`}
-        initial={{ y: isStopped ? 0 : -20, opacity: isStopped ? 1 : 0.7 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.05, ease: "linear" }}
-        className="w-full h-full flex items-center justify-center"
+    <div className="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden">
+      <div
+        className="absolute w-full"
+        style={{
+          transform: `translateY(-${scrollY}px)`,
+          transition: isStopped ? 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)' : 'none',
+        }}
       >
-        <img
-          src={displayItem}
-          alt="Slot reel item"
-          className="w-full h-full object-contain p-2"
-          loading="eager"
-          draggable={false}
-        />
-      </motion.div>
+        {extendedItems.map((item, index) => (
+          <div
+            key={index}
+            className="w-full h-20 md:h-28 flex items-center justify-center"
+          >
+            <img
+              src={item}
+              alt="Slot reel item"
+              className="w-full h-full object-contain p-1"
+              loading="eager"
+              draggable={false}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
