@@ -1,12 +1,22 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, RefObject } from "react";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface HeaderProps {
   heroRef: RefObject<HTMLDivElement | null>;
 }
 
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
+
 const Header = ({ heroRef }: HeaderProps) => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const heroElement = heroRef?.current;
@@ -53,16 +63,24 @@ const Header = ({ heroRef }: HeaderProps) => {
     e.preventDefault();
     const targetId = href.replace("#", "");
     const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      const headerHeight = 80; // Approximate header height in pixels
-      const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
-      const offsetPosition = targetPosition - headerHeight;
-
+    
+    if (!targetElement) return;
+    
+    // Calculate scroll position before closing menu
+    const headerHeight = 80; // Approximate header height in pixels
+    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+    const offsetPosition = Math.max(0, targetPosition - headerHeight);
+    
+    // Close mobile menu
+    setIsMobileMenuOpen(false);
+    
+    // Scroll after a brief delay to allow menu to start closing
+    setTimeout(() => {
       window.scrollTo({
         top: offsetPosition,
         behavior: "smooth",
       });
-    }
+    }, 100);
   };
 
   return (
@@ -73,54 +91,108 @@ const Header = ({ heroRef }: HeaderProps) => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed top-0 left-0 right-0 z-40 section-padding py-6 bg-background/80 backdrop-blur-md border-b border-border/50"
+          className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/50 overflow-hidden"
         >
-          <nav className="container-wide grid grid-cols-3 items-center">
-            {/* Left: About and Experience */}
-            <div className="flex items-center gap-8">
-              {[
-                { label: "About", href: "#about" },
-                { label: "Experience", href: "#experience" },
-              ].map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={link.label === "About" ? undefined : (e) => handleNavClick(e, link.href)}
-                  className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
+          <div className="section-padding py-6">
+            <nav className="container-wide">
+              {/* Top row: Mobile hamburger + Logo + Desktop nav */}
+              <div className="flex items-center justify-between">
+                {/* Mobile: Hamburger Menu Button (Left) */}
+                <div className="md:hidden">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    className="text-foreground hover:text-primary"
+                    aria-label="Toggle menu"
+                  >
+                    {isMobileMenuOpen ? (
+                      <X className="h-6 w-6" />
+                    ) : (
+                      <Menu className="h-6 w-6" />
+                    )}
+                  </Button>
+                </div>
 
-            {/* Center: Name */}
-            <div className="flex justify-center">
-              <a
-                href="/"
-                className="text-2xl md:text-3xl font-serif text-foreground hover:text-primary transition-colors duration-300"
-                style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500 }}
-              >
-                DP
-              </a>
-            </div>
+                {/* Desktop: Left - About and Experience */}
+                <div className="hidden md:flex items-center gap-8">
+                  {[
+                    { label: "About", href: "#about" },
+                    { label: "Experience", href: "#experience" },
+                  ].map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      onClick={link.label === "About" ? undefined : (e) => handleNavClick(e, link.href)}
+                      className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
 
-            {/* Right: Work and Contact */}
-            <div className="flex items-center gap-8 justify-end">
-              {[
-                { label: "Work", href: "#projects" },
-                { label: "Contact", href: "#contact" },
-              ].map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </nav>
+                {/* Center: Name */}
+                <div className="flex justify-center flex-1 md:flex-none">
+                  <a
+                    href="/"
+                    className="text-2xl md:text-3xl font-serif text-foreground hover:text-primary transition-colors duration-300"
+                    style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500 }}
+                  >
+                    DP
+                  </a>
+                </div>
+
+                {/* Desktop: Right - Work and Contact */}
+                <div className="hidden md:flex items-center gap-8">
+                  {[
+                    { label: "Work", href: "#projects" },
+                    { label: "Contact", href: "#contact" },
+                  ].map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                      className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+
+                {/* Spacer for mobile to balance hamburger button */}
+                <div className="md:hidden w-10" />
+              </div>
+
+              {/* Mobile: Expanding Menu */}
+              <AnimatePresence>
+                {isMobileMenuOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    className="md:hidden overflow-hidden"
+                  >
+                    <nav className="flex flex-col gap-4 pt-6 pb-4">
+                      {navLinks.map((link, index) => (
+                        <motion.a
+                          key={link.label}
+                          href={link.href}
+                          onClick={(e) => handleNavClick(e, link.href)}
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.05, duration: 0.3 }}
+                          className="text-body-lg text-muted-foreground hover:text-foreground transition-colors duration-300 py-2 border-b border-border/50 last:border-0"
+                        >
+                          {link.label}
+                        </motion.a>
+                      ))}
+                    </nav>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </nav>
+          </div>
         </motion.header>
       )}
     </AnimatePresence>
