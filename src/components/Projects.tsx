@@ -19,7 +19,7 @@ const projects = [
 
 const Projects = () => {
   return (
-    <section id="projects" className="section-padding pt-10 pb-20 scroll-mt-[80px]">
+    <section id="projects" className="section-padding pt-10 pb-20 scroll-mt-[88px]">
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

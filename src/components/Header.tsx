@@ -66,21 +66,14 @@ const Header = ({ heroRef }: HeaderProps) => {
     
     if (!targetElement) return;
     
-    // Calculate scroll position before closing menu
-    const headerHeight = 80; // Approximate header height in pixels
-    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
-    const offsetPosition = Math.max(0, targetPosition - headerHeight);
-    
-    // Close mobile menu
+    // Close mobile menu first
     setIsMobileMenuOpen(false);
     
-    // Scroll after a brief delay to allow menu to start closing
+    // Wait for menu close animation to complete (300ms transition duration),
+    // then scroll using scrollIntoView which respects CSS scroll-margin-top
     setTimeout(() => {
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-    }, 100);
+      targetElement.scrollIntoView({ block: "start", behavior: "smooth" });
+    }, 350);
   };
 
   return (
@@ -123,7 +116,7 @@ const Header = ({ heroRef }: HeaderProps) => {
                     <a
                       key={link.label}
                       href={link.href}
-                      onClick={link.label === "About" ? undefined : (e) => handleNavClick(e, link.href)}
+                      onClick={(e) => handleNavClick(e, link.href)}
                       className="text-body-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
                     >
                       {link.label}

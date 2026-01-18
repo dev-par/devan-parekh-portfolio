@@ -3,7 +3,7 @@ import { Mail } from "lucide-react";
 
 const Contact = () => {
   return (
-    <section id="contact" className="section-padding py-10 scroll-mt-[80px]">
+    <section id="contact" className="section-padding py-10 scroll-mt-[88px]">
       <div className="container-narrow">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
