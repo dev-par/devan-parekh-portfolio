@@ -10,7 +10,7 @@ interface HeaderProps {
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  { label: "Work", href: "#projects" },
+  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -73,7 +73,7 @@ const Header = ({ heroRef }: HeaderProps) => {
     // then scroll using scrollIntoView which respects CSS scroll-margin-top
     setTimeout(() => {
       targetElement.scrollIntoView({ block: "start", behavior: "smooth" });
-    }, 350);
+    }, 200);
   };
 
   return (
@@ -96,7 +96,7 @@ const Header = ({ heroRef }: HeaderProps) => {
                     variant="ghost"
                     size="icon"
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    className="text-foreground hover:text-primary"
+                    className="text-foreground"
                     aria-label="Toggle menu"
                   >
                     {isMobileMenuOpen ? (
