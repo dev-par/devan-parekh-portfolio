@@ -5,7 +5,7 @@ interface WeatherData {
   condition: string;
 }
 
-const CACHE_KEY = "weather_gainesville_fl";
+const CACHE_KEY = "weather_cincinnati_oh";
 const CACHE_DURATION = 30 * 60 * 1000;
 
 const fetchWeather = async (): Promise<WeatherData> => {
@@ -21,7 +21,7 @@ const fetchWeather = async (): Promise<WeatherData> => {
   try {
     // Using wttr.in API - simple, no API key required
     const response = await fetch(
-      "https://wttr.in/Gainesville,FL?format=j1",
+      "https://wttr.in/Cincinnati,OH?format=j1",
       {
         headers: {
           "User-Agent": "Mozilla/5.0",
@@ -79,7 +79,7 @@ const fetchWeather = async (): Promise<WeatherData> => {
 
 export const useWeather = () => {
   return useQuery<WeatherData, Error>({
-    queryKey: ["weather", "gainesville-fl"],
+    queryKey: ["weather", "cincinnati-oh"],
     queryFn: fetchWeather,
     staleTime: CACHE_DURATION,
     gcTime: CACHE_DURATION * 2, // Keep in cache for 1 hour

@@ -17,7 +17,7 @@ const Hero = () => {
       <div className="absolute bottom-8 left-4 md:left-6 text-left">
         <div className="text-xs md:text-sm text-muted-foreground/75 font-normal leading-relaxed">
           <div>v2.2.1</div>
-          <div>Gainesville, FL</div>
+          <div>Cincinnati, OH</div>
           {!isError && weather && (
             <div>
               {weather.temperature}°F · {weather.condition}
