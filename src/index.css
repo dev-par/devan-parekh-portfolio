@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --theme-transition-duration: 320ms;
+  --theme-transition-duration-fast: 240ms;
+  --theme-transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -142,16 +148,29 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition:
+      background-color var(--theme-transition-duration) var(--theme-transition-ease),
+      color var(--theme-transition-duration-fast) var(--theme-transition-ease);
   }
 
   ::selection {
     @apply bg-primary/20 text-foreground;
   }
+
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .theme-color-stable {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  html.theme-changing .theme-color-stable {
+    transition: none !important;
   }
 
   .animate-slot-tick {
@@ -168,6 +187,22 @@
 
   .container-wide {
     @apply max-w-6xl mx-auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @layer base {
+    *,
+    *::before,
+    *::after {
+      transition:
+        background-color var(--theme-transition-duration) var(--theme-transition-ease),
+        border-color var(--theme-transition-duration) var(--theme-transition-ease),
+        color var(--theme-transition-duration-fast) var(--theme-transition-ease),
+        fill var(--theme-transition-duration-fast) var(--theme-transition-ease),
+        stroke var(--theme-transition-duration-fast) var(--theme-transition-ease),
+        box-shadow var(--theme-transition-duration) var(--theme-transition-ease);
+    }
   }
 }
 

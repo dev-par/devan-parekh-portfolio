@@ -52,7 +52,7 @@ const Projects = () => {
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block p-8 md:p-10 rounded-2xl bg-surface-subtle hover:bg-secondary/60 transition-all duration-500 border border-transparent hover:border-border"
+                className="block p-8 md:p-10 rounded-2xl bg-surface-subtle hover:bg-secondary/60 border border-transparent hover:border-border"
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
                   <div className="flex-1">

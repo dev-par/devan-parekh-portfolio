@@ -90,7 +90,7 @@ const Experience = () => {
                 
                 {/* Role, Company, Date, Description */}
                 <div className="flex-1">
-                  <h3 className="text-heading text-foreground group-hover:text-primary transition-colors duration-300 mb-1">
+                  <h3 className="theme-color-stable text-heading text-foreground group-hover:text-primary transition-colors duration-300 mb-1">
                     {exp.role}
                   </h3>
                   <p className="text-body-sm text-primary mb-1">{exp.company}</p>

@@ -10,7 +10,6 @@ const ThemeProvider = ({ children }: ThemeProviderProps) => {
       attribute="class"
       defaultTheme="system"
       enableSystem
-      disableTransitionOnChange
       storageKey="portfolio-theme"
     >
       {children}

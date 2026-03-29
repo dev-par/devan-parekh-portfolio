@@ -8,6 +8,8 @@ interface ThemeToggleProps {
   className?: string;
 }
 
+const THEME_CHANGE_GUARD_MS = 360;
+
 const ThemeToggle = ({ className }: ThemeToggleProps) => {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -24,6 +26,15 @@ const ThemeToggle = ({ className }: ThemeToggleProps) => {
   const Icon = isDark ? Sun : Moon;
 
   const handleToggle = () => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const root = document.documentElement;
+      root.classList.add("theme-changing");
+
+      window.setTimeout(() => {
+        root.classList.remove("theme-changing");
+      }, THEME_CHANGE_GUARD_MS);
+    }
+
     setTheme(isDark ? "light" : "dark");
   };
 
