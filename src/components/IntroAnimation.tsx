@@ -159,8 +159,8 @@ const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
           </div>
         ))}
       </div>
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-white/75 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-4 bg-gradient-to-t from-white/20 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-background/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-4 bg-gradient-to-t from-background/30 to-transparent" />
     </motion.div>
   );
 };

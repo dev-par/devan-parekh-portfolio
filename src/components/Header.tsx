@@ -2,6 +2,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useState, useEffect, RefObject } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ThemeToggle from "@/components/ThemeToggle";
 import { getFadeInProps, revealEase } from "@/lib/motion";
 
 interface HeaderProps {
@@ -154,10 +155,13 @@ const Header = ({ heroRef }: HeaderProps) => {
                       {link.label}
                     </a>
                   ))}
+                  <ThemeToggle />
                 </div>
 
-                {/* Spacer for mobile to balance hamburger button */}
-                <div className="md:hidden w-10" />
+                {/* Mobile: Theme toggle to balance hamburger button */}
+                <div className="md:hidden">
+                  <ThemeToggle />
+                </div>
               </div>
 
               {/* Mobile: Expanding Menu */}
