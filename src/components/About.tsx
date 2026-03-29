@@ -1,14 +1,17 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { getRevealProps, getStaggerDelay, sectionRevealViewport } from "@/lib/motion";
 
 const About = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section id="about" className="section-padding py-32 bg-surface-subtle scroll-mt-[0px]">
       <div className="container-narrow">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          {...getRevealProps(prefersReducedMotion, {
+            offset: 10,
+            viewport: sectionRevealViewport,
+          })}
           className="mb-12"
         >
           <span className="text-caption uppercase tracking-widest text-muted-foreground mb-4 block">
@@ -19,10 +22,11 @@ const About = () => {
 
         <div className="grid md:grid-cols-2 gap-12 md:gap-16">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            {...getRevealProps(prefersReducedMotion, {
+              offset: 14,
+              delay: getStaggerDelay(1),
+              viewport: sectionRevealViewport,
+            })}
           >
             <p className="text-body-lg text-text-secondary leading-relaxed mb-6">
               I'm a software engineer who learns best by touching things. I enjoy digging
@@ -38,10 +42,11 @@ const About = () => {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.3 }}
+              {...getRevealProps(prefersReducedMotion, {
+                offset: 8,
+                delay: getStaggerDelay(2),
+                viewport: sectionRevealViewport,
+              })}
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium text-base hover:bg-primary/90 transition-colors duration-300"
             >
               View Resume
@@ -50,10 +55,11 @@ const About = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            {...getRevealProps(prefersReducedMotion, {
+              offset: 14,
+              delay: getStaggerDelay(2),
+              viewport: sectionRevealViewport,
+            })}
           >
             <h3 className="text-subheading text-foreground mb-6">What I'm Learning</h3>
             <ul className="space-y-4">
@@ -65,10 +71,12 @@ const About = () => {
               ].map((skill, index) => (
                 <motion.li
                   key={skill}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.3 + index * 0.05 }}
+                  {...getRevealProps(prefersReducedMotion, {
+                    axis: "x",
+                    offset: -6,
+                    delay: getStaggerDelay(index, { start: getStaggerDelay(3) }),
+                    viewport: sectionRevealViewport,
+                  })}
                   className="text-body text-text-secondary flex items-center gap-3"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-primary" />

@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { getRevealProps, getStaggerDelay, sectionRevealViewport } from "@/lib/motion";
 
 const experiences = [
   {
@@ -46,14 +47,16 @@ const experiences = [
 ];
 
 const Experience = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section id="experience" className="section-padding pt-20 pb-10 scroll-mt-[48px]">
       <div className="container-narrow">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          {...getRevealProps(prefersReducedMotion, {
+            offset: 10,
+            viewport: sectionRevealViewport,
+          })}
           className="mb-12"
         >
           <span className="text-caption uppercase tracking-widest text-muted-foreground mb-4 block">
@@ -66,10 +69,11 @@ const Experience = () => {
           {experiences.map((exp, index) => (
             <motion.div
               key={exp.role + exp.company}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              {...getRevealProps(prefersReducedMotion, {
+                offset: 14,
+                delay: getStaggerDelay(index),
+                viewport: sectionRevealViewport,
+              })}
               className="group"
             >
               <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-8 pb-8 border-b border-border last:border-0">

@@ -1,7 +1,8 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useState, useEffect, RefObject } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getFadeInProps, revealEase } from "@/lib/motion";
 
 interface HeaderProps {
   heroRef: RefObject<HTMLDivElement | null>;
@@ -17,6 +18,7 @@ const navLinks = [
 const Header = ({ heroRef }: HeaderProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const heroElement = heroRef?.current;
@@ -80,10 +82,12 @@ const Header = ({ heroRef }: HeaderProps) => {
     <AnimatePresence>
       {isVisible && (
         <motion.header
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          {...getFadeInProps(prefersReducedMotion, {
+            offset: -12,
+            duration: 0.34,
+          })}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: prefersReducedMotion ? 0.2 : 0.34, ease: revealEase }}
           className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/50 overflow-hidden"
         >
           <div className="section-padding py-6">
@@ -163,7 +167,7 @@ const Header = ({ heroRef }: HeaderProps) => {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: prefersReducedMotion ? 0.2 : 0.3, ease: revealEase }}
                     className="md:hidden overflow-hidden"
                   >
                     <nav className="flex flex-col gap-4 pt-6 pb-4">
@@ -174,7 +178,11 @@ const Header = ({ heroRef }: HeaderProps) => {
                           onClick={(e) => handleNavClick(e, link.href)}
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.05, duration: 0.3 }}
+                          transition={{
+                            delay: prefersReducedMotion ? 0 : index * 0.04,
+                            duration: prefersReducedMotion ? 0.2 : 0.28,
+                            ease: revealEase,
+                          }}
                           className="text-body-lg text-muted-foreground hover:text-foreground transition-colors duration-300 py-2 border-b border-border/50 last:border-0"
                         >
                           {link.label}
