@@ -1,8 +1,10 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useWeather } from "@/hooks/use-weather";
+import { getFadeInProps } from "@/lib/motion";
 
 const Hero = () => {
   const { data: weather, isError } = useWeather();
+  const prefersReducedMotion = useReducedMotion();
 
   const handleScrollToAbout = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -29,26 +31,32 @@ const Hero = () => {
       <div className="container-narrow">
         <motion.h1
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-medium text-foreground mb-6 md:mb-8 tracking-tight"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          {...getFadeInProps(prefersReducedMotion, {
+            offset: 22,
+            delay: 0.08,
+            duration: 0.72,
+          })}
         >
           Hello - I'm Devan.
         </motion.h1>
 
         <motion.p
           className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-12 md:mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          {...getFadeInProps(prefersReducedMotion, {
+            offset: 18,
+            delay: 0.16,
+            duration: 0.72,
+          })}
         >
           Software engineer and student, learning, building, and breaking things.
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          {...getFadeInProps(prefersReducedMotion, {
+            offset: 14,
+            delay: 0.24,
+            duration: 0.68,
+          })}
         >
           <button
             onClick={handleScrollToAbout}

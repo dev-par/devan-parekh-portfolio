@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { getRevealProps, getStaggerDelay, sectionRevealViewport } from "@/lib/motion";
 
 const projects = [
   {
@@ -18,14 +19,16 @@ const projects = [
 ];
 
 const Projects = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section id="projects" className="section-padding pt-10 pb-20 scroll-mt-[88px]">
       <div className="container-wide">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          {...getRevealProps(prefersReducedMotion, {
+            offset: 10,
+            viewport: sectionRevealViewport,
+          })}
           className="mb-16"
         >
           <span className="text-caption uppercase tracking-widest text-muted-foreground mb-4 block">
@@ -38,10 +41,11 @@ const Projects = () => {
           {projects.map((project, index) => (
             <motion.article
               key={project.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              {...getRevealProps(prefersReducedMotion, {
+                offset: 14,
+                delay: getStaggerDelay(index),
+                viewport: sectionRevealViewport,
+              })}
               className="group"
             >
               <a

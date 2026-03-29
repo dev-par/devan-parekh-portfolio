@@ -1,15 +1,18 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Mail } from "lucide-react";
+import { getRevealProps, getStaggerDelay, sectionRevealViewport } from "@/lib/motion";
 
 const Contact = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section id="contact" className="section-padding py-10 scroll-mt-[88px]">
       <div className="container-narrow">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          {...getRevealProps(prefersReducedMotion, {
+            offset: 10,
+            viewport: sectionRevealViewport,
+          })}
           className="text-center"
         >
           <span className="text-caption uppercase tracking-widest text-muted-foreground mb-4 block">
@@ -24,10 +27,11 @@ const Contact = () => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          {...getRevealProps(prefersReducedMotion, {
+            offset: 12,
+            delay: getStaggerDelay(1),
+            viewport: sectionRevealViewport,
+          })}
           className="flex flex-col sm:flex-row items-center justify-center gap-6"
         >
           <a
@@ -43,10 +47,11 @@ const Contact = () => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          {...getRevealProps(prefersReducedMotion, {
+            offset: 0,
+            delay: getStaggerDelay(2),
+            viewport: sectionRevealViewport,
+          })}
           className="flex items-center justify-center gap-8 mt-12"
         >
           {[

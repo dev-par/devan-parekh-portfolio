@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 // Left reel icons - cycling through various icons, ending with D
 // Starts with airplane
@@ -46,6 +46,7 @@ const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
   const [isSpinning, setIsSpinning] = useState(false);
   const [isStopped, setIsStopped] = useState(false);
   const animationFrameRef = useRef<number | null>(null);
+  const completionRef = useRef(false);
   
   // Find the index of finalItem in the array
   const finalItemIndex = items.indexOf(finalItem);
@@ -61,13 +62,13 @@ const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
   useEffect(() => {
     if (!isSpinning || isStopped || finalItemIndex === -1) return;
 
-    const spinDuration = 1200 + delay * 0.5;
+    const spinDuration = 1280 + delay * 0.45;
     // Use window width to determine if we're on desktop (responsive height)
     // Mobile: h-20 = 80px, Desktop (md): h-28 = 112px
     const isDesktop = window.innerWidth >= 768; // Tailwind md breakpoint
     const itemHeight = isDesktop ? 112 : 80;
-    const startTime = Date.now();
-    const minSpins = 1.5; // Reduced rotations to slow scroll speed
+    const startTime = performance.now();
+    const minSpins = 2.2;
     
     // Calculate target scroll position to land on final item
     // We start showing items[0] at scrollY=0 (extendedItems[0])
@@ -83,25 +84,36 @@ const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
       targetPosition += totalItems;
     }
     const targetScroll = Math.round(targetPosition * itemHeight);
+    const overshootScroll = targetScroll + itemHeight * 0.18;
+    const settleStart = 0.86;
 
-    const animate = () => {
-      const elapsed = Date.now() - startTime;
+    const animate = (timestamp: number) => {
+      const elapsed = timestamp - startTime;
       const progress = Math.min(elapsed / spinDuration, 1);
-      
-      // Ease-out function for smooth deceleration (cubic ease-out)
-      const easeOutCubic = 1 - Math.pow(1 - progress, 3);
-      
-      // Calculate current scroll position
-      const currentScroll = easeOutCubic * targetScroll;
+
+      let currentScroll = targetScroll;
+
+      if (progress < settleStart) {
+        const easedProgress = 1 - Math.pow(1 - progress / settleStart, 3.5);
+        currentScroll = easedProgress * overshootScroll;
+      } else {
+        const settleProgress = (progress - settleStart) / (1 - settleStart);
+        const easedSettle = 1 - Math.pow(1 - settleProgress, 4);
+        currentScroll = overshootScroll + (targetScroll - overshootScroll) * easedSettle;
+      }
+
       setScrollY(currentScroll);
 
       if (progress < 1) {
         animationFrameRef.current = requestAnimationFrame(animate);
       } else {
-        // Ensure we land exactly on the final item
         setScrollY(targetScroll);
         setIsStopped(true);
-        onComplete?.();
+
+        if (!completionRef.current) {
+          completionRef.current = true;
+          onComplete?.();
+        }
       }
     };
 
@@ -119,12 +131,16 @@ const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
   const extendedItems = [...items, ...items, ...items, ...items];
 
   return (
-    <div className="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden">
+    <motion.div
+      animate={isStopped ? { y: [0, -4, 0], scale: [1, 1.03, 1] } : undefined}
+      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+      className="w-20 h-20 md:w-28 md:h-28 relative overflow-hidden rounded-[1.25rem]"
+    >
       <div
         className="absolute w-full"
         style={{
           transform: `translateY(-${scrollY}px)`,
-          transition: isStopped ? 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)' : 'none',
+          transition: isStopped ? "transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)" : "none",
         }}
       >
         {extendedItems.map((item, index) => (
@@ -134,7 +150,8 @@ const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
           >
             <img
               src={item}
-              alt="Slot reel item"
+              alt=""
+              aria-hidden="true"
               className="w-full h-full object-contain p-1"
               loading="eager"
               draggable={false}
@@ -142,7 +159,9 @@ const SlotReel = ({ items, finalItem, delay, onComplete }: SlotReelProps) => {
           </div>
         ))}
       </div>
-    </div>
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-white/75 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-4 bg-gradient-to-t from-white/20 to-transparent" />
+    </motion.div>
   );
 };
 
@@ -151,47 +170,73 @@ interface IntroAnimationProps {
 }
 
 const IntroAnimation = ({ onComplete }: IntroAnimationProps) => {
-  const [phase, setPhase] = useState<"slots" | "blue-slide" | "reveal" | "done">("slots");
+  const prefersReducedMotion = useReducedMotion();
+  const [phase, setPhase] = useState<"slots" | "blue-slide" | "reveal">(
+    prefersReducedMotion ? "blue-slide" : "slots"
+  );
   const [completedReels, setCompletedReels] = useState(0);
+  const finishedRef = useRef(false);
+
+  const finishIntro = useCallback(
+    (delay: number) => {
+      if (finishedRef.current) return;
+
+      finishedRef.current = true;
+      setPhase("reveal");
+
+      const timer = window.setTimeout(() => {
+        onComplete();
+      }, delay);
+
+      return () => window.clearTimeout(timer);
+    },
+    [onComplete]
+  );
 
   const handleReelComplete = useCallback(() => {
     setCompletedReels((prev) => prev + 1);
   }, []);
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      const timer = window.setTimeout(() => {
+        finishIntro(160);
+      }, 180);
+
+      return () => window.clearTimeout(timer);
+    }
+  }, [finishIntro, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
     if (completedReels === 3) {
       const timer = setTimeout(() => {
         setPhase("blue-slide");
-      }, 500);
+      }, 650);
       return () => clearTimeout(timer);
     }
-  }, [completedReels]);
+  }, [completedReels, prefersReducedMotion]);
 
   useEffect(() => {
     if (phase === "blue-slide") {
       const timer = setTimeout(() => {
-        setPhase("reveal");
-      }, 600);
+        finishIntro(prefersReducedMotion ? 160 : 600);
+      }, prefersReducedMotion ? 0 : 600);
       return () => clearTimeout(timer);
     }
-  }, [phase]);
-
-  useEffect(() => {
-    if (phase === "reveal") {
-      const timer = setTimeout(() => {
-        onComplete();
-      }, 600);
-      return () => clearTimeout(timer);
-    }
-  }, [phase, onComplete]);
+  }, [finishIntro, phase, prefersReducedMotion]);
 
   return (
     <AnimatePresence>
       {phase !== "reveal" && (
         <motion.div
-          className="fixed inset-0 z-50 pointer-events-none"
-          exit={{ y: "-100%" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-0 z-50"
+          exit={prefersReducedMotion ? { opacity: 0 } : { y: "-100%" }}
+          transition={{
+            duration: prefersReducedMotion ? 0.12 : 0.7,
+            ease: [0.16, 1, 0.3, 1],
+          }}
         >
           {/* White background with slots */}
           <motion.div
@@ -199,38 +244,77 @@ const IntroAnimation = ({ onComplete }: IntroAnimationProps) => {
             animate={{
               opacity: phase === "blue-slide" ? 0 : 1,
             }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: prefersReducedMotion ? 0.12 : 0.4 }}
           >
-            <div className="flex items-center gap-4 md:gap-6">
-              <SlotReel
-                items={LETTERS_LEFT}
-                finalItem="/slot_icons/icons8-d-100.png"
-                delay={200}
-                onComplete={handleReelComplete}
-              />
-              <SlotReel
-                items={SYMBOLS}
-                finalItem="/slot_icons/icons8-education-100.png"
-                delay={400}
-                onComplete={handleReelComplete}
-              />
-              <SlotReel
-                items={LETTERS_RIGHT}
-                finalItem="/slot_icons/icons8-p-100.png"
-                delay={600}
-                onComplete={handleReelComplete}
-              />
-            </div>
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="flex items-center gap-4 md:gap-6"
+            >
+              {prefersReducedMotion ? (
+                <>
+                  <div className="w-20 h-20 md:w-28 md:h-28 flex items-center justify-center">
+                    <img
+                      src="/slot_icons/icons8-d-100.png"
+                      alt=""
+                      aria-hidden="true"
+                      className="w-full h-full object-contain p-1"
+                    />
+                  </div>
+                  <div className="w-20 h-20 md:w-28 md:h-28 flex items-center justify-center">
+                    <img
+                      src="/slot_icons/icons8-education-100.png"
+                      alt=""
+                      aria-hidden="true"
+                      className="w-full h-full object-contain p-1"
+                    />
+                  </div>
+                  <div className="w-20 h-20 md:w-28 md:h-28 flex items-center justify-center">
+                    <img
+                      src="/slot_icons/icons8-p-100.png"
+                      alt=""
+                      aria-hidden="true"
+                      className="w-full h-full object-contain p-1"
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <SlotReel
+                    items={LETTERS_LEFT}
+                    finalItem="/slot_icons/icons8-d-100.png"
+                    delay={200}
+                    onComplete={handleReelComplete}
+                  />
+                  <SlotReel
+                    items={SYMBOLS}
+                    finalItem="/slot_icons/icons8-education-100.png"
+                    delay={400}
+                    onComplete={handleReelComplete}
+                  />
+                  <SlotReel
+                    items={LETTERS_RIGHT}
+                    finalItem="/slot_icons/icons8-p-100.png"
+                    delay={600}
+                    onComplete={handleReelComplete}
+                  />
+                </>
+              )}
+            </motion.div>
           </motion.div>
 
           {/* Blue slide overlay */}
           <motion.div
             className="absolute inset-0 bg-intro-blue"
-            initial={{ x: "100%" }}
+            initial={{ x: prefersReducedMotion ? "0%" : "100%" }}
             animate={{
-              x: phase !== "slots" ? "0%" : "100%",
+              x: prefersReducedMotion ? "0%" : phase !== "slots" ? "0%" : "100%",
             }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{
+              duration: prefersReducedMotion ? 0.01 : 0.6,
+              ease: [0.16, 1, 0.3, 1],
+            }}
           />
         </motion.div>
       )}
