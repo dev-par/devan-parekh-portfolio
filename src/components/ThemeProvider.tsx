@@ -7,10 +7,10 @@ interface ThemeProviderProps {
 const ThemeProvider = ({ children }: ThemeProviderProps) => {
   return (
     <NextThemesProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      storageKey="portfolio-theme"
+      attribute="data-theme"
+      defaultTheme="dark"
+      enableSystem={false}
+      storageKey="theme"
     >
       {children}
     </NextThemesProvider>
