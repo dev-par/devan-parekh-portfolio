@@ -1,17 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { getFadeInProps, getStaggerDelay, revealEase } from "@/lib/motion";
 import type { Role } from "@/content";
-
-// How long the cursor must rest on a row before it expands, so sweeping past
-// rows doesn't snap them open.
-const HOVER_INTENT_MS = 180;
 
 interface ExperienceRowProps {
   role: Role;
   index: number;
   hoveredIndex: number | null;
-  onHover: (index: number | null, immediate?: boolean) => void;
+  onHover: (index: number | null) => void;
 }
 
 const ExperienceRow = ({ role, index, hoveredIndex, onHover }: ExperienceRowProps) => {
@@ -34,28 +30,20 @@ const ExperienceRow = ({ role, index, hoveredIndex, onHover }: ExperienceRowProp
     >
       <div className={`transition-opacity duration-150 ${dimmed ? "opacity-50" : ""}`}>
         <div className="grid grid-cols-1 leading-relaxed md:grid-cols-[8rem_1fr] md:gap-x-8">
-          <span
-            className={`whitespace-nowrap text-base tabular-nums transition-colors duration-150 md:text-2xl ${
-              open ? "text-secondary" : "text-tertiary"
-            }`}
-          >
+          <span className="whitespace-nowrap text-base tabular-nums text-tertiary transition-colors duration-150 group-hover:text-secondary md:text-2xl">
             {role.term}
           </span>
           <span className="text-lg md:text-2xl">
             <span className="text-secondary">{role.company}</span>
-            <span
-              className={`transition-colors duration-150 ${open ? "text-secondary" : "text-tertiary"}`}
-            >
+            <span className="text-tertiary transition-colors duration-150 group-hover:text-secondary">
               {" · "}
             </span>
             <button
               type="button"
               aria-expanded={open}
-              onFocus={() => onHover(index, true)}
-              onBlur={() => onHover(null, true)}
-              className={`underline decoration-dotted underline-offset-4 transition-colors duration-150 ${
-                open ? "text-secondary" : "text-tertiary"
-              }`}
+              onFocus={() => onHover(index)}
+              onBlur={() => onHover(null)}
+              className="text-tertiary underline decoration-dotted underline-offset-4 transition-colors duration-150 group-hover:text-secondary"
             >
               {role.team}
             </button>
@@ -90,18 +78,6 @@ interface ExperienceListProps {
 
 const ExperienceList = ({ roles }: ExperienceListProps) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const intentTimer = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(intentTimer.current), []);
-
-  const handleHover = (index: number | null, immediate = false) => {
-    window.clearTimeout(intentTimer.current);
-    if (index === null || immediate) {
-      setHoveredIndex(index);
-      return;
-    }
-    intentTimer.current = window.setTimeout(() => setHoveredIndex(index), HOVER_INTENT_MS);
-  };
 
   return (
     <div className="mb-10 mt-8 max-w-5xl space-y-4 md:space-y-3">
@@ -111,7 +87,7 @@ const ExperienceList = ({ roles }: ExperienceListProps) => {
           role={role}
           index={index}
           hoveredIndex={hoveredIndex}
-          onHover={handleHover}
+          onHover={setHoveredIndex}
         />
       ))}
     </div>
