@@ -1,6 +1,5 @@
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { useHoverToggle } from "@/hooks/use-hover-toggle";
-import { revealEase } from "@/lib/motion";
 import type { Project } from "@/content";
 
 const CARD_EASE = "0.4s cubic-bezier(0.4, 0, 0.2, 1)";
@@ -81,22 +80,23 @@ const ProjectCard = ({ project }: { project: Project }) => {
           </span>
         </div>
 
-        <div className="font-mono text-sm text-tertiary">{project.stack.join(", ")}</div>
-
-        <AnimatePresence initial={false}>
-          {active && (
-            <motion.div
-              key="summary"
-              className="overflow-hidden"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: revealEase }}
-            >
-              <p className="pb-1 text-lg text-tertiary md:text-xl">{project.summary}</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* The stack line and the summary share one grid cell, so the cell is always as
+            tall as the taller of the two. Hovering only crossfades them, which keeps the
+            card (and the page) at a constant height: no layout shift, no scroll jump. */}
+        <div className="grid">
+          <div
+            className="font-mono text-sm text-tertiary"
+            style={{ gridArea: "1 / 1", opacity: active ? 0 : 1, transition }}
+          >
+            {project.stack.join(", ")}
+          </div>
+          <p
+            className="pb-1 text-lg text-tertiary md:text-xl"
+            style={{ gridArea: "1 / 1", opacity: active ? 1 : 0, transition }}
+          >
+            {project.summary}
+          </p>
+        </div>
       </div>
 
       {/* Whole-card link. On touch screens the first tap expands the card and the
@@ -120,7 +120,7 @@ interface ProjectGridProps {
 }
 
 const ProjectGrid = ({ projects }: ProjectGridProps) => (
-  <div className="grid grid-cols-1 items-start gap-10 pt-4 md:grid-cols-2 md:gap-12">
+  <div className="grid grid-cols-1 items-stretch gap-10 pt-4 md:grid-cols-2 md:gap-12">
     {projects.map((project) => (
       <ProjectCard key={project.title} project={project} />
     ))}

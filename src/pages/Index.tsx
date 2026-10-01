@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Github, Linkedin } from "lucide-react";
 import AboutPanel from "@/components/AboutPanel";
 import ExperienceList from "@/components/ExperienceList";
@@ -8,7 +8,7 @@ import ProjectGrid from "@/components/ProjectGrid";
 import Tagline from "@/components/Tagline";
 import ThemeToggle from "@/components/ThemeToggle";
 import { about, profile, projects, roles } from "@/content";
-import { getFadeInProps, revealEase } from "@/lib/motion";
+import { getFadeInProps } from "@/lib/motion";
 
 type Tab = "about" | "projects";
 
@@ -18,6 +18,14 @@ const TAB_LABELS: Record<Tab, string> = { about: "About", projects: "Projects" }
 const Index = () => {
   const prefersReducedMotion = useReducedMotion() ?? false;
   const [tab, setTab] = useState<Tab | null>(null);
+  // `tab` is what the user picked; `shown` is what is rendered. They only differ while the
+  // current panel is fading out, after which the new panel is mounted and fades in.
+  const [shown, setShown] = useState<Tab | null>(null);
+
+  const selectTab = (next: Tab | null) => {
+    setTab(next);
+    if (shown === null) setShown(next);
+  };
 
   const openMail = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -85,7 +93,7 @@ const Index = () => {
                     key={name}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setTab(active ? null : name)}
+                    onClick={() => selectTab(active ? null : name)}
                     className={`relative text-2xl font-medium transition-colors duration-150 hover:text-foreground md:text-3xl ${
                       active ? "text-foreground" : "text-secondary"
                     }`}
@@ -102,23 +110,24 @@ const Index = () => {
           </motion.div>
         </header>
 
-        <AnimatePresence mode="wait">
-          {tab && (
-            <motion.div
-              key={tab}
-              initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0.2 : 0.35, ease: revealEase }}
-            >
-              {tab === "about" ? (
-                <AboutPanel paragraphs={about} resume={profile.resume} />
-              ) : (
-                <ProjectGrid projects={projects} />
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* The fade is plain CSS (see .panel-in / .panel-out in index.css) on purpose: framer's
+            opacity animations run on the Web Animations API and leave a one-frame glitch at the
+            end of each fade (old panel pops back to full opacity, new panel dips to 0). */}
+        {shown && (
+          <div
+            key={shown}
+            className={tab === shown ? "panel-in" : "panel-out"}
+            onAnimationEnd={(e) => {
+              if (e.target === e.currentTarget && tab !== shown) setShown(tab);
+            }}
+          >
+            {shown === "about" ? (
+              <AboutPanel paragraphs={about} resume={profile.resume} />
+            ) : (
+              <ProjectGrid projects={projects} />
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
