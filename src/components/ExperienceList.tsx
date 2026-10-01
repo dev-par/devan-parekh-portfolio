@@ -38,7 +38,7 @@ const ExperienceRow = ({ role, index, hoveredIndex, onHover }: ExperienceRowProp
       onClick={() => window.matchMedia("(hover: none)").matches && setPinned((p) => !p)}
     >
       <div className={`transition-opacity duration-200 ${dimmed ? "opacity-50" : ""}`}>
-        <div className="grid grid-cols-1 leading-relaxed md:grid-cols-[8rem_1fr] md:gap-x-8">
+        <div className="grid grid-cols-1 leading-relaxed md:grid-cols-[9rem_1fr] md:gap-x-8">
           <span className="whitespace-nowrap text-base tabular-nums text-tertiary transition-colors duration-200 group-hover:text-secondary md:text-2xl">
             {role.term}
           </span>
@@ -70,7 +70,7 @@ const ExperienceRow = ({ role, index, hoveredIndex, onHover }: ExperienceRowProp
               transition={{ duration: prefersReducedMotion ? 0 : EXPAND_DURATION, ease: FLOAT_EASE }}
             >
               <motion.div
-                className="grid grid-cols-1 pb-1 pt-0.5 text-base leading-relaxed text-tertiary md:grid-cols-[8rem_1fr] md:gap-x-8 md:text-lg"
+                className="grid grid-cols-1 pb-1 pt-0.5 text-base leading-relaxed text-tertiary md:grid-cols-[9rem_1fr] md:gap-x-8 md:text-base lg:text-lg"
                 initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -TEXT_DRIFT_PX }}
                 animate={{
                   opacity: 1,

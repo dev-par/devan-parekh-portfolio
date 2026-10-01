@@ -33,11 +33,12 @@ Measurements were captured with Playwright at 1440×900 (desktop) and 390×844 (
 - The name uses weight 600 with `tracking-tight` (-0.025em), matching the Iowan heading on the bearcat site.
 - Mono: system mono stack (`ui-monospace, SFMono-Regular, Menlo, …`) for email, clock, and project stacks.
 - Normal capitalization throughout (sentence case, proper nouns, "I"). The tagline phrases stay lowercase because they complete a sentence. The email stays lowercase.
+- Every Tailwind text size is scaled by 1.125 in `tailwind.config.ts` (`TEXT_SCALE`), so `text-xl` renders at 22.5px, `text-2xl` at 27px, and so on. The sizes in the table below are the base Tailwind classes; multiply by 1.125 for rendered size. Change `TEXT_SCALE` to grow or shrink all type at once.
 - Sizes and weights below were measured with Inter. Newsreader has a smaller x-height, so expect to nudge body sizes up slightly and loosen the name's tracking during build.
 
 | Element | Size | Weight | Other |
 | --- | --- | --- | --- |
-| Name (h1) | `clamp(2rem, 12vw, 9rem)` | 700 | `leading-none`, `tracking-tight` (-0.025em), `margin-left: -0.04em` (optical alignment) |
+| Name (h1) | `clamp(2.25rem, 12.5vw, 9.5rem)` | 600 | `leading-none`, `tracking-tight` (-0.025em), `margin-left: -0.04em` (optical alignment) |
 | Tagline | `text-xl` / `sm:text-2xl` / `md:text-3xl` | 400 | `leading-tight`, `max-w-3xl`, color `--secondary`, 8px below name |
 | Experience rows | `md:text-xl` (mobile: date `text-sm`, body `text-base`) | 400 | `leading-relaxed`, `tabular-nums` on dates |
 | Contact + clock | `text-sm` mono | 400 | color `--tertiary` |
@@ -60,7 +61,7 @@ Measurements were captured with Playwright at 1440×900 (desktop) and 390×844 (
 
 ### Experience row
 
-- Grid: `grid-cols-1 md:grid-cols-[8rem_1fr] md:gap-x-8`. Mobile stacks the date above the role.
+- Grid: `grid-cols-1 md:grid-cols-[9rem_1fr] md:gap-x-8`. Mobile stacks the date above the role.
 - Columns: date (`--tertiary`) | company (`--secondary`) `·` (`--tertiary`) team button (`--tertiary`, `underline decoration-dotted underline-offset-4`).
 - Hovering the row (`group`) turns the date, dot, and team to `--secondary` over 150ms.
 - A one-line description sits below in the same grid (empty first column), `text-sm md:text-base`, `pt-0.5 pb-1`, color `--tertiary`, `text-balance`.

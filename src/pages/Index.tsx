@@ -34,7 +34,7 @@ const Index = () => {
           >
             <h1
               className="font-semibold leading-none tracking-tight"
-              style={{ fontSize: "clamp(2rem, 12vw, 9rem)", marginLeft: "-0.04em" }}
+              style={{ fontSize: "clamp(2.25rem, 12.5vw, 9.5rem)", marginLeft: "-0.04em" }}
             >
               {profile.name}
             </h1>

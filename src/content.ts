@@ -20,11 +20,10 @@ export const profile = {
   phrases: [
     "lifting",
     "basketball",
-    "lakes",
+    "being on the water",
     "scrolling reels",
-    "debugging",
-    "shipping side projects",
-    "systems that scale",
+    "movies",
+    "cooking",
   ],
   email: { user: "devan.m.parekh", domain: "gmail.com" },
   github: "https://github.com/dev-par",
@@ -33,52 +32,49 @@ export const profile = {
 } as const;
 
 export const about: string[] = [
-  "I'm a software engineer who learns best by touching things. I like digging into systems, playing around with them, and understanding why they work the way they do.",
-  "I'm a junior at the University of Florida studying Computer Science and Economics.",
-  "Right now I'm learning how decisions affect performance and scalability, better ways to debug across multiple layers, and how to design things that are useful and pleasant to use.",
-  "Outside of class you can usually find me at the gym, on the basketball court, by a lake, or scrolling Reels.",
+  "I enjoy building things that people actually use.",
+  "Right now I'm interested in large scale systems, performance and scalability, and designing products that feel simple to use.",
+  "I'm currently a computer science and economics student at the University of Florida.",
+  "In my free time I love lifting, playing basketball, sitting by a lake, and scrolling Reels.",
 ];
 
 export const roles: Role[] = [
   {
     term: "Summer '26",
     company: "Gusto",
-    team: "Software engineering",
-    summary: "Software engineering intern for the Summer 2026 class.",
+    team: "Payments Engineering",
+    summary: "Integrated PayPal payments from scratch. $80M+ payment volume.",
   },
   {
     term: "Winter '26",
     company: "Fifth Third Bank",
-    team: "Enterprise finance apps",
-    summary: "Software engineering intern building enterprise finance applications.",
+    team: "Voice Banking",
+    summary: "Dabbled in feature flags and REST API's inside call systems",
   },
   {
     term: "Summer '25",
     company: "EDU Africa",
-    team: "Serverless platform",
+    team: "Management Platform",
     summary: "Led a team of three on a serverless project platform for a nonprofit.",
-  },
-  {
-    term: "Spring '25",
-    company: "ACM",
-    team: "Discord bot",
-    summary: "Built a Discord bot delivering internships to 2,100+ students.",
-  },
-  {
-    term: "Spring '25",
-    company: "Product Space @ UF",
-    team: "Product fellowship",
-    summary: "Pitched a product concept to fellows and an external review panel.",
   },
   {
     term: "'21 – '23",
     company: "Parekh Restoration & Revival",
     team: "Founder",
-    summary: "Founded a shoe restoration business that grossed $45,000.",
+    summary: "Built and ran a sneaker restoration/resale operation in high school; Over $80k in sales",
   },
 ];
 
 export const projects: Project[] = [
+  {
+    title: "Bearcat Subleasing",
+    href: "https://bearcatsubleasing.com",
+    linkLabel: "Live",
+    stack: ["Next.js", "Tailwind", "Better Auth"],
+    summary:
+      "Subleasing made simpler. Filter listings to your situation, all posted by other students",
+    image: "/projects/bearcat-subleasing.jpg",
+  },
   {
     title: "EditAI",
     href: "https://editwithai.vercel.app/",

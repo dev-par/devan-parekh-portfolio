@@ -12,7 +12,7 @@ const Tagline = ({ lead, phrases }: TaglineProps) => {
   const longest = phrases.reduce((a, b) => (b.length > a.length ? b : a), "");
 
   return (
-    <p className="max-w-3xl text-2xl leading-tight text-secondary sm:text-3xl md:text-4xl">
+    <p className="max-w-5xl text-2xl leading-tight text-secondary sm:text-3xl lg:text-4xl">
       <span className="sr-only">
         {lead} {phrases.join(", ")}
       </span>
