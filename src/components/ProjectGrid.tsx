@@ -72,15 +72,13 @@ const ProjectCard = ({ project }: { project: Project }) => {
           >
             {project.title}
           </h3>
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="text-sm text-tertiary transition-all hover:underline"
+          <span
+            aria-hidden="true"
+            className="text-sm"
+            style={{ color: active ? "var(--secondary)" : "var(--tertiary)", transition }}
           >
             {project.linkLabel} →
-          </a>
+          </span>
         </div>
 
         <div className="font-mono text-sm text-tertiary">{project.stack.join(", ")}</div>
@@ -100,6 +98,19 @@ const ProjectCard = ({ project }: { project: Project }) => {
           )}
         </AnimatePresence>
       </div>
+
+      {/* Whole-card link. On touch screens the first tap expands the card and the
+          second tap follows the link, since there is no hover to reveal the summary. */}
+      <a
+        href={project.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.title} (opens in a new tab)`}
+        className="absolute inset-0 z-20 rounded-2xl"
+        onClick={(e) => {
+          if (!active && window.matchMedia("(hover: none)").matches) e.preventDefault();
+        }}
+      />
     </div>
   );
 };
