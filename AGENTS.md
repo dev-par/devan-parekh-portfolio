@@ -5,7 +5,8 @@ Instructions for coding agents working in this repository.
 ## Project overview
 
 - Personal portfolio site for Devan Parekh.
-- Single-page React app with a short intro animation and scroll-based content sections.
+- v2 overhaul: a minimal, type-driven single page (big name, typewriter tagline, experience list, live clock, about/projects tabs). Design spec: `docs/v2-design-spec.md`.
+- The v1 site is preserved on the `archive/v1-portfolio` branch.
 - Main route is `/`; unknown routes render a lightweight 404 page.
 
 ## Tech stack
@@ -28,42 +29,41 @@ Instructions for coding agents working in this repository.
 ## Repository map
 
 - App shell and routes: `src/App.tsx`
-- Main page composition: `src/pages/Index.tsx`
-- Portfolio sections: `src/components/{Hero,About,Experience,Projects,Contact,Footer}.tsx`
-- Intro sequence: `src/components/IntroAnimation.tsx`
+- Page composition: `src/pages/Index.tsx`
+- All copy and data (profile, phrases, roles, projects, about): `src/content.ts`
+- Components: `src/components/{Tagline,LiveClock,ExperienceList,ProjectGrid,AboutPanel,ThemeToggle,ThemeProvider}.tsx`
+- Hooks: `src/hooks/use-typewriter.ts`, `src/hooks/use-hover-toggle.ts`
 - Shared motion helpers: `src/lib/motion.ts`
-- Global styles/tokens: `src/index.css`
+- Global styles/tokens: `src/index.css` (hex tokens, `data-theme` dark/light)
 - Tailwind theme config: `tailwind.config.ts`
-- Static assets (logos, resume, icons): `public/`
+- Static assets (resume, project screenshots, icons): `public/`
 
 ## Coding conventions
 
 - Keep TypeScript strict and explicit for component props/interfaces.
 - Preserve import alias usage with `@/` for `src/*`.
 - Follow existing functional component patterns.
-- Prefer editing section components for content changes rather than introducing new data layers unless requested.
-- Keep section IDs (`about`, `experience`, `projects`, `contact`) stable because header navigation depends on them.
+- Content lives in `src/content.ts`; change copy there rather than in components.
+- Copy uses normal capitalization (sentence case, proper nouns, "I"). The tagline phrases stay lowercase because they complete a sentence.
 
 ## Motion and interaction rules
 
 - Reuse shared motion primitives from `src/lib/motion.ts`.
-- For immediate entrance animations, prefer `getFadeInProps(...)`.
-- For scroll-reveal animations, prefer `getRevealProps(...)` with `sectionRevealViewport`.
-- Use `getStaggerDelay(...)` for reveal sequencing instead of ad-hoc delay math.
+- For immediate entrance animations, prefer `getFadeInProps(...)`; use `getStaggerDelay(...)` for sequencing instead of ad-hoc delay math.
 - Respect reduced motion via `useReducedMotion()` when adding/changing animation behavior.
-- Avoid introducing new easing curves unless there is a specific design requirement.
+- Avoid introducing new easing curves unless there is a specific design requirement (`revealEase` for framer-motion, `cubic-bezier(0.4, 0, 0.2, 1)` for CSS card transitions).
+- Hover interactions use `useHoverToggle` (hover on mouse, tap-to-toggle on touch).
 
 ## Styling guidance
 
-- Use existing utility patterns and spacing rhythm from current sections.
-- Reuse existing semantic utility classes (`text-body`, `text-heading`, `text-caption`, etc.).
-- Prefer design-token-driven colors from the theme instead of hardcoded color literals.
+- Colors come from the CSS variable tokens in `src/index.css`, exposed in Tailwind as `background`, `foreground`, `secondary`, `tertiary`, `border`. Do not hardcode color literals.
+- Font stack is Iowan Old Style (system, macOS/iOS) then self-hosted Newsreader (`@fontsource-variable/newsreader`) as the cross-platform fallback; mono is the system stack via `font-mono`.
+- Keep the spacing rhythm and sizes documented in `docs/v2-design-spec.md`.
 
 ## Data/content update guidance
 
-- Experience and projects are currently hardcoded in their component files.
-- When updating company logos or similar assets, place files under `public/` and reference absolute public paths (e.g. `/logos/...`).
-- Keep copy edits concise and consistent with current tone.
+- Project screenshots live in `public/projects/` and are referenced by absolute public paths (e.g. `/projects/editai.jpg`).
+- Keep copy edits concise and consistent with the current understated tone.
 
 ## Validation workflow
 
