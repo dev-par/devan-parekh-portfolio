@@ -56,28 +56,25 @@ export const roles: Role[] = [
     term: "Summer '25",
     company: "EDU Africa",
     team: "Serverless platform",
-    summary:
-      "Led a team of three building a serverless project management platform for a youth empowerment nonprofit, replacing Google Drive with something more secure.",
+    summary: "Led a team of three on a serverless project platform for a nonprofit.",
   },
   {
     term: "Spring '25",
     company: "ACM",
     team: "Discord bot",
-    summary:
-      "Built a Discord bot with a team of four that delivers internship postings to 2,100+ students across university communities.",
+    summary: "Built a Discord bot delivering internships to 2,100+ students.",
   },
   {
     term: "Spring '25",
     company: "Product Space @ UF",
     team: "Product fellowship",
-    summary:
-      "Competitive product management fellowship. Developed a product concept and pitched it to fellows and an external review panel.",
+    summary: "Pitched a product concept to fellows and an external review panel.",
   },
   {
     term: "'21 – '23",
     company: "Parekh Restoration & Revival",
     team: "Founder",
-    summary: "Founded a shoe restoration business and grossed $45,000 selling restored shoes.",
+    summary: "Founded a shoe restoration business that grossed $45,000.",
   },
 ];
 
