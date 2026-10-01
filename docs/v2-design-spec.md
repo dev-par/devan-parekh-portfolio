@@ -72,7 +72,7 @@ Measurements were captured with Playwright at 1440×900 (desktop) and 390×844 (
 - `pt-4`, `grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-start`.
 - Card: `p-5 rounded-2xl`, 2px solid `--card-border`, transparent background, `overflow-hidden`, `relative`.
 - Media: rounded 8px, `aspect-ratio: 8/5`, 1px inset border `--image-border`, `mb-5`. It is either one screenshot or a row of 3 phone screenshots (`flex gap-2.5`).
-- Meta (`space-y-2.5`): title + `github →` link (`text-xs`, `--tertiary`, hover underline) on a baseline row with `gap-3`; mono stack line; collapsible description (`text-sm md:text-base`).
+- Meta (`space-y-2.5`): title + `Live →` label on a baseline row with `gap-3`; then one slot holding the mono stack line and the summary (`text-lg md:text-xl`) stacked in the same grid cell.
 
 ## Effects
 
@@ -112,7 +112,8 @@ Measurements were captured with Playwright at 1440×900 (desktop) and 390×844 (
 - The active tab gets a 2px (`h-0.5`) underline in `--foreground`, absolutely positioned at the bottom of the label, with an opacity transition of 0.2s ease.
 - The active label turns `--foreground`; inactive labels stay `--secondary`.
 - Clicking the active tab again closes the panel (toggle).
-- Panel enter: fade plus a small rise (`opacity 0 → 1`, `y` a few px → 0).
+- Panel switch: the old panel fades out (0.35s), the content swaps, then the new panel fades in with a small rise (`opacity 0 → 1`, `y` 8px → 0, same 0.35s ease). Reduced motion uses a plain 0.2s fade with no rise.
+- Implemented with CSS keyframes (`.panel-in` / `.panel-out` in `src/index.css`), sequenced by `onAnimationEnd` in `Index.tsx`, not with framer-motion. Framer runs opacity animations on the Web Animations API, which leaves a one-frame glitch at the end of each fade (the old panel pops back to full opacity, and the new panel dips to 0 before settling). Do not switch this back to framer's `AnimatePresence` or `animate` for opacity.
 
 ### Project card hover (all 0.4s `cubic-bezier(0.4, 0, 0.2, 1)`)
 
@@ -123,7 +124,7 @@ Measurements were captured with Playwright at 1440×900 (desktop) and 390×844 (
 - Media lifts: `translateY(-8px) scale(1.02)`.
 - Media glow `box-shadow: 0 0 20px var(--image-glow)`: opacity 0 → 1.
 - Title: `--secondary` → `--foreground`.
-- Description expands (same as the row expand).
+- The stack line crossfades to the summary (opacity only, same 0.4s ease). Both live in one grid cell, so the card never changes height on hover: no layout shift, no scroll jump when the pointer leaves, and no neighbouring card sliding under the cursor. Cards in a row stretch to equal height. Do not animate height here.
 - Mobile: tap toggles the hover state.
 
 ## Implementation notes for this repo
