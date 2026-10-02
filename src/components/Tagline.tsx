@@ -11,8 +11,10 @@ const Tagline = ({ lead, phrases }: TaglineProps) => {
   const { text, selected } = useTypewriter(phrases, !prefersReducedMotion);
   const longest = phrases.reduce((a, b) => (b.length > a.length ? b : a), "");
 
+  // Sizes are pinned (1.6875 / 2.1094 / 2.5313rem = the old 2xl / 3xl / 4xl at a 1.125 scale) so the
+  // tagline stays the same size when TEXT_SCALE in tailwind.config.ts changes.
   return (
-    <p className="max-w-5xl text-2xl leading-tight text-secondary sm:text-3xl lg:text-4xl">
+    <p className="max-w-5xl text-[1.6875rem] leading-tight text-secondary sm:text-[2.1094rem] lg:text-[2.5313rem]">
       <span className="sr-only">
         {lead} {phrases.join(", ")}
       </span>
