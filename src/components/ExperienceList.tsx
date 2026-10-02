@@ -38,11 +38,11 @@ const ExperienceRow = ({ role, index, hoveredIndex, onHover }: ExperienceRowProp
       onClick={() => window.matchMedia("(hover: none)").matches && setPinned((p) => !p)}
     >
       <div className={`transition-opacity duration-200 ${dimmed ? "opacity-50" : ""}`}>
-        <div className="grid grid-cols-1 leading-relaxed md:grid-cols-[9rem_1fr] md:gap-x-8">
-          <span className="whitespace-nowrap text-base tabular-nums text-tertiary transition-colors duration-200 group-hover:text-secondary md:text-2xl">
+        <div className="grid grid-cols-1 leading-relaxed md:grid-cols-[11rem_1fr] md:gap-x-8">
+          <span className="whitespace-nowrap text-sm tabular-nums text-tertiary transition-colors duration-200 group-hover:text-secondary md:text-xl">
             {role.term}
           </span>
-          <span className="text-lg md:text-2xl">
+          <span className="text-base md:text-xl">
             <span className="text-secondary">{role.company}</span>
             <span className="text-tertiary transition-colors duration-200 group-hover:text-secondary">
               {" · "}
@@ -70,7 +70,7 @@ const ExperienceRow = ({ role, index, hoveredIndex, onHover }: ExperienceRowProp
               transition={{ duration: prefersReducedMotion ? 0 : EXPAND_DURATION, ease: FLOAT_EASE }}
             >
               <motion.div
-                className="grid grid-cols-1 pb-1 pt-0.5 text-base leading-relaxed text-tertiary md:grid-cols-[9rem_1fr] md:gap-x-8 md:text-base lg:text-lg"
+                className="grid grid-cols-1 pb-1 pt-0.5 text-sm leading-relaxed text-tertiary md:grid-cols-[11rem_1fr] md:gap-x-8 md:text-base"
                 initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -TEXT_DRIFT_PX }}
                 animate={{
                   opacity: 1,
@@ -109,7 +109,7 @@ const ExperienceList = ({ roles }: ExperienceListProps) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <div className="mb-14 mt-10 max-w-5xl space-y-5">
+    <div className="mb-10 mt-8 max-w-5xl space-y-4 md:space-y-3">
       {roles.map((role, index) => (
         <ExperienceRow
           key={role.company + role.term}

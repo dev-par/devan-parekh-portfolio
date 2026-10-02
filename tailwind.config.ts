@@ -3,7 +3,7 @@ import defaultTheme from "tailwindcss/defaultTheme";
 
 // Scales every Tailwind text size (text-sm, text-xl, ...) by the same factor so
 // the whole site's type grows together without touching spacing or layout.
-const TEXT_SCALE = 1.1;
+const TEXT_SCALE = 1.4;
 
 const scaleRem = (value: string) =>
   value.endsWith("rem") ? `${+(parseFloat(value) * TEXT_SCALE).toFixed(4)}rem` : value;

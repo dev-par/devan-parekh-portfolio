@@ -33,8 +33,8 @@ Measurements were captured with Playwright at 1440×900 (desktop) and 390×844 (
 - The name uses weight 600 with `tracking-tight` (-0.025em), matching the Iowan heading on the bearcat site.
 - Mono: system mono stack (`ui-monospace, SFMono-Regular, Menlo, …`) for email, clock, and project stacks.
 - Normal capitalization throughout (sentence case, proper nouns, "I"). The tagline phrases stay lowercase because they complete a sentence. The email stays lowercase.
-- Every Tailwind text size is scaled by 1.1 in `tailwind.config.ts` (`TEXT_SCALE`), so `text-xl` renders at 22px, `text-2xl` at 26.4px, and so on. The sizes in the table below are the base Tailwind classes; multiply by 1.1 for rendered size. Change `TEXT_SCALE` to grow or shrink all type at once.
-- Two things are deliberately exempt from the scale and keep their larger size: the name (`clamp(2.25rem, 12.5vw, 9.5rem)`) and the tagline (pinned to 1.6875 / 2.1094 / 2.5313rem across the base / `sm` / `lg` breakpoints, which is the old 2xl / 3xl / 4xl at a 1.125 scale). Changing `TEXT_SCALE` will not move them.
+- `TEXT_SCALE` in `tailwind.config.ts` is 1.4. The reference uses Inter, whose lowercase letters are about 14% taller than Iowan Old Style's at the same pixel size (x-height 54.6 vs 47.9 at 100px), so 1.14 renders lowercase at exactly the reference's height. The owner found 1.14, 1.2, and then 1.3 still too small, so it was raised to 1.4. At 1.4: rows 28px, tabs 33.6px, email and clock 19.6px. Row pitch is 51px at desktop (the reference's is 40px) because line heights scale too. The date column is 11rem to fit the larger dates. At this size the longest role summary (Parekh Restoration & Revival) wraps to two lines at every desktop width. Raise or lower `TEXT_SCALE` to grow or shrink all type at once.
+- Two things are sized independently of the scale and are intentionally larger than the reference: the name (`clamp(2.25rem, 12.5vw, 9.5rem)`, 152px at desktop vs the reference's 144px) and the tagline (pinned to 1.6875 / 2.1094 / 2.5313rem across the base / `sm` / `lg` breakpoints, 40.5px at desktop vs the reference's 30px). Both were kept at the sizes the owner liked.
 - Sizes and weights below were measured with Inter. Newsreader has a smaller x-height, so expect to nudge body sizes up slightly and loosen the name's tracking during build.
 
 | Element | Size | Weight | Other |
@@ -50,19 +50,19 @@ Measurements were captured with Playwright at 1440×900 (desktop) and 390×844 (
 
 ## Layout
 
-- Page: `min-h-screen` → `max-w-[1600px] px-6 pb-12 pt-16 md:pb-16 md:pt-24 xl:pl-[16vw] xl:pr-8`. Left-aligned (no `mx-auto`). From 1280px up the left gutter is 16vw, so the content starts about 288px from the left at an 1800px window (the reference's own layout puts it at about 284px, 15.8vw). Tuned by eye: 9vw, 12vw, 14vw, and a flat 32px were all too far left. Top padding is 96px from 768px up.
-- Header (`mb-12`), top to bottom:
-  1. Name + tagline (`space-y-4`).
-  2. Experience list: `mt-10 mb-14 max-w-5xl space-y-5` (about 55px between rows at desktop).
-  3. Email (obfuscated `name[at]domain`), `mb-4`.
-  4. Live clock, `mb-14`.
-  5. Icon row: GitHub, LinkedIn, theme toggle — lucide icons `w-5 h-5`, `gap-6`, `mb-14`, color `--tertiary` (toggle uses `--foreground`). Sun icon in dark mode, moon in light.
+- Page: `min-h-screen` → `max-w-[1600px] px-6 pb-12 pt-16 md:pb-16 md:pt-24 xl:pl-[15.8vw] xl:pr-8`. Left-aligned (no `mx-auto`). From 1280px up the left gutter is 15.8vw, so the content starts at the same place as the reference (284px at an 1800px window). Top padding is 96px from 768px up (the reference uses 64px; the owner preferred it lower).
+- Header (`mb-10`), top to bottom:
+  1. Name + tagline (`space-y-2`).
+  2. Experience list: `mt-8 mb-10 max-w-5xl space-y-4 md:space-y-3` (40px between rows at desktop, same as the reference).
+  3. Email (obfuscated `name[at]domain`), `mb-3`.
+  4. Live clock, `mb-10`.
+  5. Icon row: GitHub, LinkedIn, theme toggle — lucide icons `w-5 h-5`, `gap-6`, `mb-10`, color `--tertiary` (toggle uses `--foreground`). Sun icon in dark mode, moon in light.
   6. Tabs: `about`, `projects`, `gap-8`.
 - Tab panel below the header. No panel is selected on first load.
 
 ### Experience row
 
-- Grid: `grid-cols-1 md:grid-cols-[9rem_1fr] md:gap-x-8`. Mobile stacks the date above the role.
+- Grid: `grid-cols-1 md:grid-cols-[11rem_1fr] md:gap-x-8`. Mobile stacks the date above the role.
 - Columns: date (`--tertiary`) | company (`--secondary`) `·` (`--tertiary`) team button (`--tertiary`, `underline decoration-dotted underline-offset-4`).
 - Hovering the row (`group`) turns the date, dot, and team to `--secondary` over 150ms.
 - A one-line description sits below in the same grid (empty first column), `text-sm md:text-base`, `pt-0.5 pb-1`, color `--tertiary`, `text-balance`.

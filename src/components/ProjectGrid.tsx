@@ -66,14 +66,14 @@ const ProjectCard = ({ project }: { project: Project }) => {
       <div className="relative z-10 space-y-2.5">
         <div className="flex flex-wrap items-baseline gap-3">
           <h3
-            className="text-2xl font-semibold md:text-3xl"
+            className="text-xl font-semibold md:text-2xl"
             style={{ color: active ? "var(--foreground)" : "var(--secondary)", transition }}
           >
             {project.title}
           </h3>
           <span
             aria-hidden="true"
-            className="text-sm"
+            className="text-xs"
             style={{ color: active ? "var(--secondary)" : "var(--tertiary)", transition }}
           >
             {project.linkLabel} →
@@ -91,7 +91,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
             {project.stack.join(", ")}
           </div>
           <p
-            className="pb-1 text-lg text-tertiary md:text-xl"
+            className="pb-1 text-sm text-tertiary md:text-base"
             style={{ gridArea: "1 / 1", opacity: active ? 1 : 0, transition }}
           >
             {project.summary}

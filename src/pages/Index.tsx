@@ -34,10 +34,10 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
-      <div className="max-w-[1600px] px-6 pb-12 pt-16 md:pb-16 md:pt-24 xl:pl-[16vw] xl:pr-8">
-        <header className="mb-12">
+      <div className="max-w-[1600px] px-6 pb-12 pt-16 md:pb-16 md:pt-24 xl:pl-[15.8vw] xl:pr-8">
+        <header className="mb-10">
           <motion.div
-            className="space-y-4"
+            className="space-y-2"
             {...getFadeInProps(prefersReducedMotion, { offset: 0, duration: 0.6 })}
           >
             <h1
@@ -55,15 +55,15 @@ const Index = () => {
             <a
               href={`mailto:${profile.email.user}@${profile.email.domain}`}
               onClick={openMail}
-              className="mb-4 block font-mono text-sm text-tertiary transition-colors duration-150 hover:text-secondary"
+              className="mb-3 block font-mono text-sm text-tertiary transition-colors duration-150 hover:text-secondary"
             >
               {profile.email.user}[at]{profile.email.domain}
             </a>
-            <div className="mb-14">
+            <div className="mb-10">
               <LiveClock />
             </div>
 
-            <div className="mb-14 flex items-center gap-6">
+            <div className="mb-10 flex items-center gap-6">
               <a
                 href={profile.github}
                 target="_blank"
@@ -94,7 +94,7 @@ const Index = () => {
                     type="button"
                     aria-pressed={active}
                     onClick={() => selectTab(active ? null : name)}
-                    className={`relative text-2xl font-medium transition-colors duration-150 hover:text-foreground md:text-3xl ${
+                    className={`relative text-xl font-medium transition-colors duration-150 hover:text-foreground md:text-2xl ${
                       active ? "text-foreground" : "text-secondary"
                     }`}
                   >

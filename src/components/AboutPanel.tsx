@@ -5,7 +5,7 @@ interface AboutPanelProps {
 
 const AboutPanel = ({ paragraphs, resume }: AboutPanelProps) => (
   <div className="mb-8 pt-2">
-    <div className="space-y-4 text-xl leading-relaxed text-secondary md:text-2xl">
+    <div className="space-y-4 text-lg leading-relaxed text-secondary md:text-xl">
       {paragraphs.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
