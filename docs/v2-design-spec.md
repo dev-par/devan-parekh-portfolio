@@ -33,7 +33,8 @@ Measurements were captured with Playwright at 1440×900 (desktop) and 390×844 (
 - The name uses weight 600 with `tracking-tight` (-0.025em), matching the Iowan heading on the bearcat site.
 - Mono: system mono stack (`ui-monospace, SFMono-Regular, Menlo, …`) for email, clock, and project stacks.
 - Normal capitalization throughout (sentence case, proper nouns, "I"). The tagline phrases stay lowercase because they complete a sentence. The email stays lowercase.
-- Every Tailwind text size is scaled by 1.125 in `tailwind.config.ts` (`TEXT_SCALE`), so `text-xl` renders at 22.5px, `text-2xl` at 27px, and so on. The sizes in the table below are the base Tailwind classes; multiply by 1.125 for rendered size. Change `TEXT_SCALE` to grow or shrink all type at once.
+- Every Tailwind text size is scaled by 1.1 in `tailwind.config.ts` (`TEXT_SCALE`), so `text-xl` renders at 22px, `text-2xl` at 26.4px, and so on. The sizes in the table below are the base Tailwind classes; multiply by 1.1 for rendered size. Change `TEXT_SCALE` to grow or shrink all type at once.
+- Two things are deliberately exempt from the scale and keep their larger size: the name (`clamp(2.25rem, 12.5vw, 9.5rem)`) and the tagline (pinned to 1.6875 / 2.1094 / 2.5313rem across the base / `sm` / `lg` breakpoints, which is the old 2xl / 3xl / 4xl at a 1.125 scale). Changing `TEXT_SCALE` will not move them.
 - Sizes and weights below were measured with Inter. Newsreader has a smaller x-height, so expect to nudge body sizes up slightly and loosen the name's tracking during build.
 
 | Element | Size | Weight | Other |
@@ -49,13 +50,13 @@ Measurements were captured with Playwright at 1440×900 (desktop) and 390×844 (
 
 ## Layout
 
-- Page: `min-h-screen` → `max-w-7xl mx-auto px-6 py-12 md:py-16`.
-- Header (`mb-10`), top to bottom:
-  1. Name + tagline (`space-y-2`).
-  2. Experience list: `mt-8 mb-10 max-w-5xl space-y-4 md:space-y-3`.
-  3. Email (obfuscated `name[at]domain`), `mb-3`.
-  4. Live clock, `mb-10`.
-  5. Icon row: GitHub, LinkedIn, theme toggle — lucide icons `w-5 h-5`, `gap-6`, `mb-10`, color `--tertiary` (toggle uses `--foreground`). Sun icon in dark mode, moon in light.
+- Page: `min-h-screen` → `max-w-[1600px] px-6 pb-12 pt-16 md:pb-16 md:pt-24 xl:pl-[16vw] xl:pr-8`. Left-aligned (no `mx-auto`). From 1280px up the left gutter is 16vw, so the content starts about 288px from the left at an 1800px window (the reference's own layout puts it at about 284px, 15.8vw). Tuned by eye: 9vw, 12vw, 14vw, and a flat 32px were all too far left. Top padding is 96px from 768px up.
+- Header (`mb-12`), top to bottom:
+  1. Name + tagline (`space-y-4`).
+  2. Experience list: `mt-10 mb-14 max-w-5xl space-y-5` (about 55px between rows at desktop).
+  3. Email (obfuscated `name[at]domain`), `mb-4`.
+  4. Live clock, `mb-14`.
+  5. Icon row: GitHub, LinkedIn, theme toggle — lucide icons `w-5 h-5`, `gap-6`, `mb-14`, color `--tertiary` (toggle uses `--foreground`). Sun icon in dark mode, moon in light.
   6. Tabs: `about`, `projects`, `gap-8`.
 - Tab panel below the header. No panel is selected on first load.
 

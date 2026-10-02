@@ -109,7 +109,7 @@ const ExperienceList = ({ roles }: ExperienceListProps) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <div className="mb-10 mt-8 max-w-5xl space-y-4 md:space-y-3">
+    <div className="mb-14 mt-10 max-w-5xl space-y-5">
       {roles.map((role, index) => (
         <ExperienceRow
           key={role.company + role.term}
